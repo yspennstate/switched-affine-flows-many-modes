@@ -1,0 +1,1154 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{array,booktabs,float}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Eb}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cN}{\mathcal{N}}
+
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\abovecaptionskip}{8pt}
+
+\title[Integrability for random switching among affine flows]{Exact $L^p$ integrability for random switching among affine flows with a common linear part}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). \textit{E-mail}: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+
+\subjclass[2020]{Primary 60J25; Secondary 60J27, 34F05, 37A50}
+\date{29 December 2026}
+\keywords{Piecewise deterministic Markov process, random switching, stationary density, integrability, killed Markov chain}
+
+\makeatletter
+\def\@settitle{\begin{center}\baselineskip17\p@\relax\bfseries\Large\@title\end{center}}
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+A point moves by $\dot x=A(x-p_I)$, where $A$ is a Hurwitz matrix, $p_1,\dots,p_m$ are arbitrary centers and the mode $I$ is an irreducible finite Markov chain. For a set $S$ of modes let $H_S$ be the smallest $A$-invariant subspace containing the differences of the centers of $S$, and let $H$ be this space for all modes. Let $r_S$ be the exponential rate at which the chain leaves $S$, and $D_S$ minus the trace of $A$ on $H/H_S$. We prove that for $1<p<\infty$ the stationary densities of all modes belong to $L^p$ if and only if $r_S>(1-1/p)D_S$ for every nonempty $S$ with $H_S\ne H$. With three modes the threshold can come from a pair of modes. Let $\chi_S$ be the largest rate of contraction of $A$ on $H/H_S$, and let $k$ be a positive integer. If $r_S>(1-1/p)D_S+k\chi_S$ for all these $S$, then the densities have weak derivatives up to order $k$ in $L^p$.
+\end{abstract}
+
+\maketitle
+\markboth{INTEGRABILITY FOR RANDOM SWITCHING AMONG AFFINE FLOWS}{INTEGRABILITY FOR RANDOM SWITCHING AMONG AFFINE FLOWS}
+
+\section{Introduction}\label{sec:intro}
+
+We consider a point that follows one of several affine flows with a common linear part, chosen at each time by a finite Markov chain. We prove the exact condition under which the stationary densities of its position belong to $L^p$, and a sufficient condition for them to have derivatives.
+
+\subsection{The model and the theorem}
+Let $V$ be a real vector space of finite dimension and let $A:V\to V$ be linear and Hurwitz, that is, all eigenvalues of $A$ have negative real part. Let $E=\{1,\dots,m\}$ be a finite set of \emph{modes}. Each mode $i$ has a \emph{center} $p_i\in V$; several modes may have the same center. The mode $I_t$ is a continuous-time Markov chain on $E$ with an irreducible generator $Q=(q_{ij})$, and the position $X_t\in V$ solves
+\begin{equation}\label{eq:ode}
+\dot X_t=A(X_t-p_{I_t}).
+\end{equation}
+The rates $q_{ij}$ do not depend on the position. The pair $(X_t,I_t)$ is a piecewise deterministic Markov process.
+
+For a nonempty set $S\subset E$ define the \emph{direction space}
+\begin{equation}\label{eq:HS}
+H_S=\Span\{A^k(p_i-p_j):\ i,j\in S,\ k\ge0\}.
+\end{equation}
+It is the smallest $A$-invariant subspace that contains all differences of centers of $S$. We have $H_S\subset H_E$, and $H_S=\{0\}$ if and only if all modes of $S$ have the same center. Put
+\[
+\X=p_1+H_E,\qquad d=\dim H_E .
+\]
+All centers lie in $\X$, and $A(x-p_i)\in H_E$ for $x\in\X$. So a position that starts in the affine space $\X$ stays there. The space $\X$ does not depend on which center is used to define it. We write $\vol$ for the $d$-dimensional Lebesgue measure on $\X$ with respect to a fixed Euclidean norm on $V$. Another norm changes $\vol$ by a constant factor. If $d=0$, then $\X$ is one point and $\vol$ is its counting measure. All densities below are densities with respect to $\vol$.
+
+Call $S$ \emph{proper} if it is nonempty and $H_S\ne H_E$. For a proper set $S$ let $A_S$ be the linear map induced by $A$ on the quotient space $H_E/H_S$, let $Q_{SS}=(q_{ij})_{i,j\in S}$, and put
+\begin{equation}\label{eq:rSDS}
+D_S=-\tr A_S,\qquad r_S=-\max\re\spec(Q_{SS}).
+\end{equation}
+The matrix $Q_{SS}$ keeps the diagonal entries of $Q$, so it is the generator of the chain killed when it leaves $S$, and $r_S$ is the exponential rate of leaving $S$. The number $D_S$ is the rate at which $A$ contracts volume transversally to $H_S$. Since $A_S$ is Hurwitz on a nonzero space, $D_S>0$. For $S=\{i\}$ we have $r_{\{i\}}=-q_{ii}$ and $D_{\{i\}}=D$, where $D=-\tr(A|_{H_E})$.
+
+The process has a unique stationary probability $\mu$ (Proposition~\ref{prop:stationary}). We call $\mu_i=\mu(\,\cdot\times\{i\})$ the \emph{mode measures} and, when they exist, their densities $\rho_i$ the \emph{mode densities}. The total mass of $\mu_i$ is $\pi_i$, where $\pi$ is the stationary law of the chain.
+
+\begin{theorem}\label{thm:main}
+Let $A$ be Hurwitz, let $p_1,\dots,p_m$ be arbitrary centers and let $Q$ be irreducible.
+\begin{enumerate}
+\item[(a)] The mode measures are absolutely continuous with respect to $\vol$.
+\item[(b)] Let $1<p<\infty$. All mode densities belong to $L^p(\X)$ if and only if
+\begin{equation}\label{eq:cond}
+r_S>\Big(1-\frac1p\Big)D_S\qquad\text{for every proper set }S.
+\end{equation}
+\item[(c)] Let $1<p<\infty$. If $r_S\le(1-1/p)D_S$ for a proper set $S$, then $\sum_{i\in S}\rho_i\notin L^p(\X)$.
+\end{enumerate}
+\end{theorem}
+
+In words, the densities are in $L^p$ exactly when the chain leaves every proper set $S$ faster than $1-1/p$ times the rate at which $A$ contracts volume transversally to $H_S$. If $d\ge1$, every single mode is a proper set. Since there are finitely many proper sets, \eqref{eq:cond} is then one inequality for the number $\kappa=\min_Sr_S/D_S$. If $\kappa\geq1$, all mode densities are in $L^p$ for every finite $p$. If $\kappa<1$, they are all in $L^p$ exactly for $p<1/(1-\kappa)$.
+
+\begin{theorem}\label{thm:infty}
+Under the assumptions of Theorem~\ref{thm:main} the following holds.
+\begin{enumerate}
+\item[(a)] If $r_S>D_S$ for every proper set $S$, then all mode densities are bounded.
+\item[(b)] If $S$ is proper and $\sum_{i\in S}\rho_i$ is bounded, then $r_S\ge D_S$.
+\item[(c)] Equality in {\rm(b)} does not decide boundedness. There are models with $\min_S r_S/D_S=1$ and all mode densities bounded, and models with $\min_Sr_S/D_S=1$ and an unbounded mode density.
+\end{enumerate}
+\end{theorem}
+
+The third theorem concerns derivatives. For a proper set $S$ put
+\begin{equation}\label{eq:chiS}
+\chi_S=-\min\re\spec(A_S),
+\end{equation}
+the largest rate of contraction of $A$ on $H_E/H_S$. For an integer $k\ge0$ and $1\le p<\infty$ let $W^{k,p}(\X)$ be the Sobolev space of functions on $\X$ whose weak derivatives of order at most $k$ belong to $L^p(\X)$. The mode densities are functions on $\X$ that vanish outside a compact set.
+
+\begin{theorem}\label{thm:deriv}
+Under the assumptions of Theorem~\ref{thm:main} let $k\ge0$ be an integer.
+\begin{enumerate}
+\item[(a)] Let $1\le p<\infty$. If
+\begin{equation}\label{eq:condk}
+r_S>\Big(1-\frac1p\Big)D_S+k\,\chi_S\qquad\text{for every proper set }S,
+\end{equation}
+then all mode densities belong to $W^{k,p}(\X)$.
+\item[(b)] If $r_S>D_S+k\chi_S$ for every proper set $S$, then all mode densities have versions of class $C^k$ on $\X$.
+\item[(c)] Let $S$ be a nonempty set of modes, and let $\ell\ne0$ be a linear functional on $H_E$ such that $\ell\circ A=-\gamma\ell$ on $H_E$ for a real number $\gamma$, and $\ell(p_j-p_i)\ge0$ for all $i\in S$ and $j\in E$. Then $S$ is proper and $0<\gamma\le\chi_S$. If $1\le p<\infty$ and $\sum_{i\in S}\rho_i\in W^{k,p}(\X)$, then $r_S>(1-1/p)D_S+k\gamma$. If $\sum_{i\in S}\rho_i$ has a version of class $C^k$, then $r_S>D_S+k\gamma$.
+\item[(d)] Suppose that $A$ acts on $H_E$ as $-a\,\mathrm{Id}$ with $a>0$ and that the distinct centers are affinely independent. Then all mode densities belong to $W^{k,p}(\X)$, $1\le p<\infty$, if and only if~\eqref{eq:condk} holds, and they all have versions of class $C^k$ if and only if $r_S>D_S+ka$ for every proper set $S$.
+\end{enumerate}
+\end{theorem}
+
+For $k=0$, part~(a) is the sufficient half of Theorem~\ref{thm:main}(b), and part~(b) says that the mode densities are continuous when $r_S>D_S$ for every proper set $S$, which is more than Theorem~\ref{thm:infty}(a). The condition on $\ell$ in~(c) says that the centers of $S$ lie in a hyperplane of $\X$ that has all centers on one side and that the flow of $A$ carries into parallel hyperplanes. In~(d) we have $\chi_S=a$ and $D_S=a\dim(H_E/H_S)$.
+
+\subsection{What was known}
+Malrieu~\cite[Open question~4]{Mal15} asked how smooth the stationary density of such switched processes is, and gave a planar example with two modes and one matrix~\cite[Example~4.7]{Mal15}. Bakhtin and Hurth~\cite{BH12} and Bena\"im, Le~Borgne, Malrieu and Zitt~\cite{BLMZ15} proved uniqueness and absolute continuity of the stationary law under bracket conditions for any finite number of vector fields. Their results contain Theorem~\ref{thm:main}(a); we include a proof because it is the case $p=1$ of the proof of~(b).
+
+For two modes with one matrix, Bena\"im and Bichard~\cite[Theorem~2.2]{BB25} proved that the density is $C^k$ when both switching rates exceed $D+k\chi$, where $-\chi$ is the smallest real part of an eigenvalue of $A$, by splitting the transition operator into a regularizing part and a small remainder. We use the same splitting. For the planar diagonal case Bakhtin, Hurth, Lawley and Mattingly~\cite{BHLM21} described where the density is unbounded, outside one range of rates and the critical values. In~\cite[Theorem~1.1]{Sh26} it was shown that for two modes the densities are in $L^p$, $1<p<\infty$, if and only if both rates exceed $(1-1/p)D$. Condition~\eqref{eq:cond} was proposed there as a candidate for more than two modes~\cite[Open problem~5]{Sh26}. Theorem~\ref{thm:main} confirms it. For two modes, parts~(a)--(c) of Theorem~\ref{thm:deriv} are contained in~\cite[Theorem~1.2]{Sh26}, which also treats derivatives of noninteger order.
+
+For more than two modes, Bena\"im and Tough proved that the density is $C^k$ for sufficiently fast switching under a bracket condition~\cite[Theorem~2.8]{BT25}, and that its lower semicontinuous version is infinite at suitable points when the rate of leaving one mode is at most the volume contraction of that mode~\cite[Theorem~2.11]{BT25}. Equality of the two rates is included there. In~\cite[Example~4.18]{BT24} they treat $d$ modes in dimension $d$ with one matrix, where one center is $0$ and the others are a basis of a hyperplane that is not invariant under $A$. These results concern the rates of leaving single modes. For the model~\eqref{eq:ode}, Theorem~\ref{thm:deriv}(b) makes the condition of fast switching in~\cite[Theorem~2.8]{BT25} explicit. In dimension one, Hahn~\cite[Theorem~3]{Hah25} studied several vector fields that vanish at the same point, and found that continuity of the density there is governed by the joint exit of the chain from this group of modes. When these vector fields have the same slope $-a$ at the point, his criterion uses the expectations of $\int_0^\tau e^{at}\,dt$, where $\tau$ is the exit time from the group $S$. They are finite for all starting modes in $S$ exactly when $r_S>a$. The sets $S$ in~\eqref{eq:cond} with a common center play the same role here.
+
+The case $A=-\mathrm{Id}$ with affinely independent centers appears in the study of time-inhomogeneous Markov chains with transition matrix $\mathrm{Id}+G/n$. Dietz and Sethuraman~\cite{DS07} proved that the empirical measure of such a chain converges in law, found the moments of the limit, and identified it as a Dirichlet law for special $G$. Bouguet and Cloez~\cite{BC18} identified the limit with the stationary law of~\eqref{eq:ode} and proved that it is absolutely continuous. Dietz, Lippitt and Sethuraman~\cite{DLS23} describe it by a stick-breaking construction, and Lippitt, Sethuraman and Tang~\cite{LST22} use it for models of gene expression. In physics, a run-and-tumble particle with three internal states in a harmonic trap is a case of~\eqref{eq:ode} with $d=1$ and three modes; Basu, Majumdar, Rosso, Sabhapandit and Schehr~\cite{BMRSS20} solved it. At the critical rate of their model, where every mode is left at rate $D$, the density diverges logarithmically at the middle center and is finite at the two outer centers. So equality for a single mode may or may not give an unbounded density, as in Theorem~\ref{thm:infty}(c). Gu\'eneau, Majumdar and Schehr~\cite{GMS26} treat $N$ modes that are resampled independently.
+
+\subsection{Comparison with the case of two modes}
+With two modes and $p_1\ne p_2$ the only proper sets are the two single modes. After $d$ jumps the displacement of the position has a density on $\X$, because every jump adds a vector from the curve $t\mapsto e^{tA}(p_1-p_2)$ and this curve spans $H_E$. The transition operator over a long time is therefore regularizing except on the event that the chain jumps fewer than $d$ times, and up to a polynomial factor in $T$ this event is as unlikely as staying in one mode.
+
+With three modes this fails. If the chain jumps many times between modes $1$ and $2$ and never visits mode $3$, the displacement lies in a translate of $H_{\{1,2\}}$, whatever the number of jumps. If $H_{\{1,2\}}\ne H_E$, there is no density on $\X$. The probability of staying in $\{1,2\}$ during $[0,T]$ decays at the exponential rate $r_{\{1,2\}}$, and this rate can be much smaller than the rates of leaving mode $1$ and mode $2$.
+
+Two changes are needed. On the necessary side, one mode is replaced by a set $S$. The exact rate of leaving a set is a spectral quantity, and volume is measured in the quotient by $H_S$. On the sufficient side, a path with many jumps between modes with different centers has some jump $i\to j$ with $p_i\neq p_j$ that occurs at least $d$ times. These jumps smooth the law only along $H=H_{\{i,j\}}$. What is missing transversally to $H$ is supplied by the stationary law itself. If $\nu$ is a measure on $V$ whose projection to $V/H$ has a density $u$, and $k$ is a function on $H$, then
+\begin{equation}\label{eq:keyintro}
+\|\nu*k\|_{L^p(V)}\le c\,\|k\|_{L^p(H)}\,\|u\|_{L^p(V/H)}
+\end{equation}
+(Lemma~\ref{lem:smoothing}). The projection of the stationary law to $V/H$ is the stationary law of a model of the same kind in a smaller dimension, with the same chain, and condition~\eqref{eq:cond} passes to this model. So the proof is an induction on the dimension, and all sets $S$ enter through the quotients.
+
+For derivatives, \eqref{eq:keyintro} is not enough, because the derivatives of $\nu*k$ across $H$ are not controlled by the projection of $\nu$. In Section~\ref{sec:derivatives} the projection of $\nu$ is replaced by the projections of all measures $\omega\nu$, where $\omega$ is a smooth function on $V$ with bounded derivatives. The same induction shows that these projections have densities in $W^{j,p}(V/H)$ whose norms are at most a constant times the $C^j$ norm of $\omega$. The weights $\omega$ record how the conditional laws of $\nu$ vary across $H$. In the bound for the remainder of the splitting, each derivative costs the norm of $e^{-TA}$ on the quotient, and this is the origin of the term $k\chi_S$.
+
+Table~\ref{tab:results} lists the results. Table~\ref{tab:notation} at the end of the paper lists the notation.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}p{0.19\textwidth}@{}}
+\toprule
+Statement & Content & Proof\\
+\midrule
+Theorem~\ref{thm:main}(a) & absolute continuity ($p=1$) & Section~\ref{sec:sufficiency}\\
+Theorem~\ref{thm:main}(b), ``if'' & \eqref{eq:cond} implies $L^p$ & Section~\ref{sec:sufficiency}\\
+Theorem~\ref{thm:main}(b), ``only if'', and (c) & failure for each set that violates~\eqref{eq:cond}, equality included & Section~\ref{sec:necessity}\\
+Theorem~\ref{thm:infty}(a) & strict inequalities imply boundedness & Section~\ref{sec:sufficiency}\\
+Theorem~\ref{thm:infty}(b) & necessary condition for boundedness & Section~\ref{sec:necessity}\\
+Theorem~\ref{thm:infty}(c) & both cases occur at equality & Examples~\ref{ex:dirichlet}, \ref{ex:jordan}\\
+Theorem~\ref{thm:deriv}(a), (b) & \eqref{eq:condk} implies $W^{k,p}$, and $C^k$ for $p=\infty$ & Section~\ref{sec:derivatives}\\
+Theorem~\ref{thm:deriv}(c), (d) & necessity at a supporting hyperplane, exact criterion for $A=-a\,\mathrm{Id}$ with affinely independent centers & Section~\ref{sec:derivatives}\\
+Proposition~\ref{prop:closed} & only closed sets of modes need be tested & Section~\ref{sec:closed}\\
+Example~\ref{ex:triangle} & three modes, threshold set by a pair & Section~\ref{sec:examples}\\
+Theorem~\ref{thm:proportional} & linear parts $a_iA$ & Section~\ref{sec:proportional}\\
+\bottomrule
+\end{tabular}
+\caption{The results and where they are proved.}
+\label{tab:results}
+\end{table}
+
+\section{The stationary law and its projections}\label{sec:prelim}
+
+\subsection{Normalization}
+Translating the position by $-p_1$ replaces $p_i$ by $p_i-p_1$ and changes neither the spaces $H_S$ nor the numbers $r_S,D_S$. After this translation all centers lie in $H_E$ and $\X=H_E$. The space $H_E$ is $A$-invariant. In Sections~\ref{sec:prelim}--\ref{sec:sufficiency} we therefore assume
+\begin{equation}\label{eq:norm}
+p_1=0,\qquad V=H_E=\X,\qquad d=\dim V .
+\end{equation}
+Proposition~\ref{prop:stationary} shows that nothing is lost: for the original process, the stationary law is carried by $\X\times E$. We fix a norm $|\cdot|$ on $V$.
+
+\subsection{The stationary law}
+Solving~\eqref{eq:ode} gives, for $t\ge0$,
+\begin{equation}\label{eq:voc}
+X_t=e^{tA}X_0+Z_t,\qquad Z_t=-\int_0^te^{(t-u)A}Ap_{I_u}\,du .
+\end{equation}
+Given $I_0$, the path $(I_u)_{u\geq0}$ is independent of $X_0$, because the rates do not depend on the position. Hence $(Z_t,I_t)$, which is a function of this path, is independent of $X_0$ given $I_0$.
+
+\begin{proposition}\label{prop:stationary}
+Let $V$ be any finite-dimensional space and $A$ Hurwitz on $V$, without assuming~\eqref{eq:norm}. The process $(X_t,I_t)$ on $V\times E$ has exactly one stationary probability $\mu$. It is carried by a compact subset of $\X\times E$, and $\mu_i(V)=\pi_i>0$.
+\end{proposition}
+
+\begin{proof}
+We may translate and assume $p_1=0$, so all centers lie in $H_E=\X$. Let $(I_t)_{t\in\R}$ be the two-sided stationary chain and put
+\begin{equation}\label{eq:past}
+X_t=-\int_{-\infty}^te^{(t-u)A}Ap_{I_u}\,du .
+\end{equation}
+The integral converges because $\|e^{sA}\|$ decays exponentially as $s\to\infty$. Its integrand lies in the closed subspace $H_E$, and
+\[
+|X_t|\le R_0:=\max_i|Ap_i|\int_0^\infty\|e^{sA}\|\,ds .
+\]
+The process $X_t$ solves~\eqref{eq:ode}, and $(X_t,I_t)$ is stationary in $t$. The variable $X_0$ is a function of $(I_u)_{u\le0}$, so by the Markov property it is independent of $(I_u)_{u\ge0}$ given $I_0$. Hence $(X_t,I_t)_{t\ge0}$ is the process of the model, started from the law $\mu$ of $(X_0,I_0)$, and $\mu$ is stationary. It is carried by $\{x\in H_E:|x|\le R_0\}\times E$, and $\mu_i(V)=\Pb(I_0=i)=\pi_i$, which is positive since $Q$ is irreducible.
+
+Let $\nu$ be another stationary probability. Both $\nu$ and $\mu$ have the marginal $\pi$ on $E$. Choose $I_0$ with law $\pi$ and, given $I_0$, choose $X_0$ and $X_0'$ independently so that $(X_0,I_0)$ has law $\mu$ and $(X_0',I_0)$ has law $\nu$. Run the same chain from $I_0$ for both. By~\eqref{eq:voc}, $X_t-X_t'=e^{tA}(X_0-X_0')\to0$ almost surely. For every bounded Lipschitz function $f$ on $V\times E$ we get
+\[
+\int f\,d\mu-\int f\,d\nu=\Eb\big[f(X_t,I_t)-f(X_t',I_t)\big]\to0 ,
+\]
+and the left side does not depend on $t$. So $\nu=\mu$.
+\end{proof}
+
+\subsection{Projections}
+Assume~\eqref{eq:norm}. Let $H\subset V$ be an $A$-invariant subspace, let $P:V\to V/H$ be the quotient map and let $A_{V/H}$ be the map induced by $A$ on $V/H$. It is Hurwitz, since its eigenvalues are eigenvalues of $A$. The \emph{projected model} has the space $V/H$, the matrix $A_{V/H}$, the centers $Pp_i$, the same set $E$ and the same generator $Q$. We denote its direction spaces and rates by $H_S'$, $D_S'$, $r_S'$.
+
+\begin{lemma}\label{lem:projection}
+Let $H$ be an $A$-invariant subspace of $V$.
+\begin{enumerate}
+\item[(i)] The projected model satisfies~\eqref{eq:norm} in the space $V/H$, and its mode measures are the images $P_\#\mu_i$.
+\item[(ii)] If $S$ is proper for the projected model, then $S$ is proper for the original model, $r_S'=r_S$ and $D_S'\le D_S$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) We have $Pp_1=0$. Since $A_{V/H}P=PA$, the direction space of a set $S$ in the projected model is $H_S'=PH_S$. In particular $H_E'=PV=V/H$. Applying $P$ to~\eqref{eq:ode} shows that $(PX_t,I_t)$ is the process of the projected model. If $(X_t,I_t)$ is stationary, so is $(PX_t,I_t)$. By the uniqueness in Proposition~\ref{prop:stationary}, its law is the stationary law of the projected model.
+
+(ii) Let $H_S'\ne V/H$. Since $H_S'=(H_S+H)/H$, the space $H_S+H$ is not $V$, so $H_S\ne V$ and $S$ is proper for the original model. The generator is the same, so $r'_S=r_S$. The quotient of $V/H$ by $H_S'$ is $V/(H_S+H)$, and this is also the quotient of $V/H_S$ by its invariant subspace $W=(H_S+H)/H_S$. The trace is additive along an invariant subspace, so
+\[
+D_S=-\tr A_{V/H_S}=-\tr\big(A_{V/H_S}|_W\big)-\tr A_{V/(H_S+H)}=-\tr\big(A_{V/H_S}|_W\big)+D_S' .
+\]
+The first term on the right is nonnegative, because the restriction of a Hurwitz map to an invariant subspace is Hurwitz (it is $0$ if $W=\{0\}$).
+\end{proof}
+
+\subsection{Positive exit rates}
+
+\begin{lemma}\label{lem:exit}
+Let $S\subsetneq E$ be nonempty. Then $r_S>0$. In particular $r_S>0$ for every proper set $S$.
+\end{lemma}
+
+\begin{proof}
+For $i\in S$, the number $(e^{Q_{SS}}\1)_i$ is the probability that the chain started at $i$ stays in $S$ during $[0,1]$. Since $Q$ is irreducible and $S\ne E$, the chain can leave $S$ from $i$, and it does so before time $1$ with positive probability. The set $S$ is finite, so $\theta:=\max_{i\in S}(e^{Q_{SS}}\1)_i<1$. The matrix $e^{Q_{SS}}$ has nonnegative entries, so $\theta$ is its operator norm for the maximum norm, and its spectral radius is at most $\theta$. The eigenvalues of $e^{Q_{SS}}$ are $e^z$ with $z\in\spec(Q_{SS})$. Hence $\re z\le\log\theta<0$ for all these $z$. A proper set $S$ is not $E$, because $H_S\ne H_E$.
+\end{proof}
+
+\section{Necessary conditions}\label{sec:necessity}
+
+We assume~\eqref{eq:norm} and use the fact, proved in Section~\ref{sec:sufficiency}, that the mode measures have densities. The idea is to look at paths that stay in $S$ for a long time $T$. Their probability is at least a constant times $e^{-r_ST}$, and they carry the position into a set of volume at most a constant times $e^{-D_ST}$.
+
+\begin{lemma}\label{lem:survival}
+Let $S\subset E$ be nonempty. There is $c_0>0$ such that for all $T\ge0$ the stationary chain satisfies
+\[
+\Pb(I_t\in S\text{ for all }t\in[0,T])\ge c_0e^{-r_ST}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\pi_S=(\pi_i)_{i\in S}$. The probability in question is $\pi_Se^{TQ_{SS}}\1$. Choose $c_1>0$ such that the matrix $Q^+=Q_{SS}+c_1\,\mathrm{Id}$ has nonnegative entries. By the Perron--Frobenius theorem for nonnegative matrices~\cite[Chapter~8]{HJ13}, the spectral radius $\sigma$ of $Q^+$ is an eigenvalue of $Q^+$ and has a left eigenvector $w\ne0$ with nonnegative entries. No irreducibility of $Q_{SS}$ is needed here. All eigenvalues of $Q^+$ have real part at most $\sigma$, so $\max\re\spec(Q_{SS})=\sigma-c_1$, that is, $-r_S=\sigma-c_1$ and $wQ_{SS}=-r_Sw$. Normalize $w$ so that its entries have sum $1$. Then $\pi_i\ge c_0w_i$ for $i\in S$, with $c_0=\min_i\pi_i>0$. The entries of $e^{TQ_{SS}}$ are nonnegative, so
+\[
+\pi_Se^{TQ_{SS}}\1\ge c_0\,we^{TQ_{SS}}\1=c_0e^{-r_ST}w\1=c_0e^{-r_ST}.\qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:necessity}
+Let $S$ be a proper set and put $\rho_S=\sum_{i\in S}\rho_i$.
+\begin{enumerate}
+\item[(i)] If $1<p<\infty$ and $\rho_S\in L^p(V)$, then $r_S>(1-1/p)D_S$.
+\item[(ii)] If $\rho_S$ is bounded, then $r_S\ge D_S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $P:V\to V/H_S$ be the quotient map. For $i,j\in S$ we have $p_i-p_j\in H_S$, so all centers $p_i$ with $i\in S$ have the same image $\bar p$. By Proposition~\ref{prop:stationary} there is $R$ such that $\mu$ is carried by $\{|x|\le R\}\times E$. Let $\bar B\subset V/H_S$ be a closed ball about $0$ that contains $Px-\bar p$ for all $|x|\le R$, and put
+\[
+F_T=\{x\in V:\ |x|\le R,\ Px\in\bar p+e^{TA_S}\bar B\}.
+\]
+
+\emph{Volume.} Choose a linear complement $U$ of $H_S$ in $V$ and identify $U$ with $V/H_S$ by $P$. Then $\vol$ is a constant times the product of Lebesgue measures on $V/H_S$ and on $H_S$. For fixed $Px$, the component of $x$ in $H_S$ ranges over a bounded set that does not depend on $T$. Hence
+\begin{equation}\label{eq:tube}
+\vol(F_T)\le C\,|\det e^{TA_S}|=C\,e^{T\tr A_S}=C\,e^{-D_ST}
+\end{equation}
+with $C$ independent of $T$.
+
+\emph{Mass.} Start the process from $\mu$. Suppose that $I_t\in S$ for all $t\in[0,T]$. Then $\bar X_t=PX_t$ solves $\frac{d}{dt}\bar X_t=A_S(\bar X_t-\bar p)$ on $[0,T]$, so
+\[
+PX_T=\bar p+e^{TA_S}(PX_0-\bar p)\in\bar p+e^{TA_S}\bar B .
+\]
+Also $|X_T|\le R$ almost surely, because $(X_T,I_T)$ has law $\mu$. So $X_T\in F_T$ and $I_T\in S$. By stationarity and Lemma~\ref{lem:survival},
+\begin{equation}\label{eq:mass}
+\int_{F_T}\rho_S\,d\!\vol=\Pb(X_T\in F_T,\ I_T\in S)\ge c_0e^{-r_ST}.
+\end{equation}
+
+(i) By H\"older's inequality and~\eqref{eq:tube},
+\[
+c_0e^{-r_ST}\le\vol(F_T)^{1-1/p}\,\|\rho_S\1_{F_T}\|_p\le C^{1-1/p}e^{-(1-1/p)D_ST}\,\|\rho_S\1_{F_T}\|_p .
+\]
+Since $D_S>0$, $\vol(F_T)\to0$ as $T\to\infty$. The function $\rho_S^p$ is integrable, so $\|\rho_S\1_{F_T}\|_p\to0$. If $r_S\le(1-1/p)D_S$, the left side divided by $e^{-(1-1/p)D_ST}$ would stay above $c_0$ while the right side divided by the same factor tends to $0$. So $r_S>(1-1/p)D_S$.
+
+(ii) If $\rho_S\le C'$ almost everywhere, then~\eqref{eq:tube} and~\eqref{eq:mass} give $c_0e^{-r_ST}\le C'Ce^{-D_ST}$ for all $T\geq0$, so $r_S\ge D_S$.
+\end{proof}
+
+Proposition~\ref{prop:necessity}(i) is Theorem~\ref{thm:main}(c). If all $\rho_i$ are in $L^p$, then so is $\rho_S$ for each $S$, so the ``only if'' part of Theorem~\ref{thm:main}(b) follows. Part~(ii) is Theorem~\ref{thm:infty}(b).
+
+\begin{remark}[The equality case]\label{rem:equality}
+At equality $r_S=(1-1/p)D_S$ with $p<\infty$, the contradiction comes only from $\|\rho_S\1_{F_T}\|_p\to0$, which is the absolute continuity of the integral of $\rho_S^p$. For $p=\infty$ this fails. The essential supremum of $\rho_S$ over $F_T$ need not tend to $0$ when $\vol(F_T)\to0$, and at $r_S=D_S$ the two exponentials in~(ii) balance. Examples~\ref{ex:dirichlet} and~\ref{ex:jordan} show that both outcomes are possible. For $p=1$ the condition reads $r_S>0$. It always holds by Lemma~\ref{lem:exit}, in agreement with Theorem~\ref{thm:main}(a).
+\end{remark}
+
+\section{Sufficient conditions}\label{sec:sufficiency}
+
+In this section $1\le p\le\infty$, with $1/\infty=0$. We prove the following statement by induction on $d$. It contains Theorem~\ref{thm:main}(a) (take $p=1$ and use Lemma~\ref{lem:exit}), the ``if'' part of Theorem~\ref{thm:main}(b), and Theorem~\ref{thm:infty}(a).
+
+\begin{proposition}\label{prop:sufficiency}
+Assume~\eqref{eq:norm} and let $1\le p\le\infty$. If $r_S>(1-1/p)D_S$ for every proper set $S$, then every mode measure $\mu_i$ has a density in $L^p(V)$.
+\end{proposition}
+
+If $d=0$, then $V$ is a point, $\vol$ is counting measure, and the density of $\mu_i$ is the number $\pi_i$. So the statement holds. From now on let $d\ge1$, and assume that the statement holds, for the same $p$, for all models with~\eqref{eq:norm} in dimension less than $d$.
+
+\subsection{Transitions between different centers}
+Call two modes equivalent if they have the same center, and let $\mathcal K$ be the set of equivalence classes. Since $d\ge1$, there are at least two classes. For $K\in\mathcal K$ we have $H_K=\{0\}$, so $K$ is proper and $D_K=D=-\tr A$. Put $r=\min_{K\in\mathcal K}r_K$. The hypothesis gives
+\begin{equation}\label{eq:rD}
+r>\Big(1-\frac1p\Big)D .
+\end{equation}
+Call a jump $i\to j$ of the chain a \emph{crossing} if $p_i\ne p_j$, and let $N_T$ be the number of crossings in $[0,T]$.
+
+\begin{lemma}\label{lem:crossings}
+Let $n_0\geq0$ be an integer and $\varepsilon>0$. There is a constant $C$ with
+\[
+\max_{i\in E}\Pb(N_T\le n_0\mid I_0=i)\le C(1+T)^{n_0}e^{-(r-\varepsilon)T}\qquad(T\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $Q=Q_0+J$, where $(Q_0)_{ij}=q_{ij}$ if $p_i=p_j$ and $0$ otherwise. Then $Q_0$ is block diagonal with blocks $Q_{KK}$, $K\in\mathcal K$, and $J\ge0$ contains the rates of the crossings. Let $\|\cdot\|$ be the operator norm for the maximum norm on $\R^m$. All eigenvalues of $Q_0$ have real part at most $-r$, so $\|e^{tQ_0}\|\le C_\varepsilon e^{-(r-\varepsilon)t}$ for $t\ge0$.
+
+Let $\Phi_k(T)$ be the matrix with entries $\Pb(N_T=k,\ I_T=j\mid I_0=i)$. Then $\Phi_0(T)=e^{TQ_0}$. For $k\ge1$, the first crossing happens at time $t$, from $a$ to $b$, with density $(e^{tQ_0})_{ia}J_{ab}$, and after it the chain starts afresh. So
+\[
+\Phi_k(T)=\int_0^Te^{tQ_0}J\Phi_{k-1}(T-t)\,dt .
+\]
+By induction on $k$, $\|\Phi_k(T)\|\le C_\varepsilon^{k+1}\|J\|^k\,\frac{T^k}{k!}\,e^{-(r-\varepsilon)T}$. The entries of $\Phi_k(T)$ are nonnegative, so $\Pb(N_T=k\mid I_0=i)\le\|\Phi_k(T)\|$. Sum over $k\le n_0$.
+\end{proof}
+
+We fix the integer
+\begin{equation}\label{eq:N}
+N=(d-1)\,m(m-1).
+\end{equation}
+It depends only on $d$ and $m$. There are at most $m(m-1)$ ordered pairs $(i,j)$ with $p_i\ne p_j$. So on a path with more than $N$ crossings, some crossing $i\to j$ occurs at least $d$ times.
+
+\subsection{Words and displacements}
+Fix $T>0$. A \emph{word} is a finite sequence $w=(i_0,\dots,i_n)$ of modes with $q_{i_{l-1}i_l}>0$ for $1\le l\le n$. We say that the chain follows $w$ on $[0,T]$ if $I_0=i_0$ and its successive jumps in $[0,T]$ lead to $i_1,\dots,i_n$. Let $s=(s_1,\dots,s_n)$ be the jump times. Given $I_0=i_0$, on the event that the chain follows $w$ the vector $s$ has the density
+\begin{equation}\label{eq:timedensity}
+\prod_{l=1}^nq_{i_{l-1}i_l}\ \prod_{l=0}^ne^{q_{i_li_l}(s_{l+1}-s_l)}\qquad(s_0=0,\ s_{n+1}=T)
+\end{equation}
+on the simplex $\Delta_n=\{0<s_1<\dots<s_n<T\}$. Its integral is the probability of the event. The words with $i_0=i$ are countably many and describe disjoint events with total probability $1$.
+
+On the event that the chain follows $w$, the integral in~\eqref{eq:voc} can be computed. Since $\frac{d}{du}e^{(T-u)A}=-Ae^{(T-u)A}$,
+\begin{align}
+Z_T&=\sum_{l=0}^n\big(e^{(T-s_{l+1})A}-e^{(T-s_l)A}\big)p_{i_l}\notag\\
+&=p_{i_n}-e^{TA}p_{i_0}+\sum_{l=1}^ne^{(T-s_l)A}(p_{i_{l-1}}-p_{i_l}).\label{eq:displacement}
+\end{align}
+A jump that is not a crossing contributes $0$ to the last sum.
+
+Call $w$ \emph{good} if it has more than $N$ crossings. We attach to each good word $w$ some data, by a rule that uses only $w$. Fix once and for all an ordering of the pairs $(i,j)$ with $p_i\ne p_j$. Let $(i,j)$ be the first pair in this ordering such that the crossing $i\to j$ occurs at least $d$ times in $w$. Put
+\[
+b=p_i-p_j\ne0,\qquad H_w=H_{\{i,j\}}=\Span\{A^kb:k\ge0\},\qquad h=\dim H_w\in\{1,\dots,d\},
+\]
+and select the first $h$ occurrences of $i\to j$ in $w$. Since the rule depends on $w$ alone, each path is assigned to one word and each good word to one pair. So the pieces of the transition operator defined below belong to disjoint events.
+
+Let $t=(t_1,\dots,t_h)$ be the selected jump times and let $v\in(0,T)^{n-h}$ be the vector of the other jump times. By~\eqref{eq:displacement}, on the event that the chain follows $w$,
+\begin{equation}\label{eq:gY}
+Z_T=g_w(v)+Y(t),\qquad Y(t)=\sum_{a=1}^he^{(T-t_a)A}b\in H_w ,
+\end{equation}
+where $g_w$ is a continuous $V$-valued function.
+
+\begin{lemma}\label{lem:rank}
+For each good word $w$, the law of $(v,Y(t))$ on the event that the chain follows $w$, given $I_0=i_0$, has a density $f_w(v,y)$ on $\R^{n-h}\times H_w$ with respect to the product Lebesgue measure.
+\end{lemma}
+
+\begin{proof}
+The partial derivatives of $Y:\R^h\to H_w$ are $\partial_{t_a}Y=-Ae^{(T-t_a)A}b=:\xi(t_a)$. We first show that on every open interval $O$ the vectors $\xi(u)$, $u\in O$, span $H_w$. Let $\ell$ be a linear functional on $H_w$ with $\ell(\xi(u))=0$ for all $u\in O$. The function $u\mapsto\ell(\xi(u))$ is real analytic on $\R$, so it vanishes identically. Its derivatives at $u=T$ give $\ell(A^{k+1}b)=0$ for all $k\ge0$. The vectors $A^{k+1}b$, $k\geq0$, span $AH_w$, which equals $H_w$ because $A$ is invertible and $H_w$ is invariant. So $\ell=0$.
+
+Consequently we can choose $u_1,\dots,u_h$ one after another so that $\xi(u_1),\dots,\xi(u_h)$ is a basis of $H_w$. The Jacobian determinant of $Y$ is therefore a real analytic function on $\R^h$ that does not vanish identically. The zero set of such a function is a null set. For $h=1$ it is discrete. For $h>1$ write the function as $\varphi(x',x_h)$ and choose $c$ such that $\varphi(\cdot,c)\not\equiv0$. By induction $\varphi(x',c)\ne0$ for almost every $x'\in\R^{h-1}$, and for these $x'$ the zeros of $\varphi(x',\cdot)$ are discrete. Now use Fubini's theorem.
+
+Consider the map $\Psi(v,t)=(v,Y(t))$ on $\Delta_n$, after a permutation of the coordinates. Its Jacobian determinant is that of $Y$, so it is nonzero on an open set $\Delta_n'\subset\Delta_n$ of full measure. By the inverse function theorem, $\Delta_n'$ is covered by countably many open sets on each of which $\Psi$ is a $C^1$ diffeomorphism onto an open set with a $C^1$ inverse. The preimage under $\Psi$ of a null set meets each of these open sets in a null set, so it is a null set. The law of $(v,t)$ has the density~\eqref{eq:timedensity}, so its image under $\Psi$ gives mass $0$ to null sets. The Radon--Nikodym theorem gives $f_w$.
+\end{proof}
+
+No lower bound for the Jacobian determinant is used. The density $f_w$ is integrable but in general not bounded. We take a Borel version of $f_w$ that is zero outside $(0,T)^{n-h}\times Y([0,T]^h)$.
+
+\subsection{Smoothing along a subspace}
+For a finite measure $\nu$ on $V$, a subspace $H\subset V$ and an integrable function $k\ge0$ on $H$, let $\nu*k$ be the image of $\nu\otimes(k\,dy)$ under $(x,y)\mapsto x+y$.
+
+\begin{lemma}\label{lem:smoothing}
+Let $H\subset V$ be a subspace of dimension at least $1$ and $P:V\to V/H$ the quotient map. There is a constant $c$, depending only on $H$ and on the choice of the Lebesgue measures, with the following property. Let $\nu$ be a finite measure on $V$ such that $P_\#\nu$ has a density $u\in L^p(V/H)$, and let $k\ge0$ be a bounded measurable function on $H$ with bounded support. Then $\nu*k$ has a density in $L^p(V)$ and
+\[
+\|\nu*k\|_{L^p(V)}\le c\,\|k\|_{L^p(H)}\,\|u\|_{L^p(V/H)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a linear complement of $H$ and write $V=V/H\times H$ with coordinates $(x',y)$. Up to a constant factor, $\vol$ is $dx'\,dy$. If $H=V$, then $V/H$ is a point and $u=\nu(V)$. Disintegrate $\nu$ over its projection, $\nu(dx',dz)=u(x')\,dx'\,\nu_{x'}(dz)$, where $x'\mapsto\nu_{x'}$ is a measurable family of probability measures on $H$. For a nonnegative measurable function $\varphi$ on $V$,
+\[
+\int\varphi\,d(\nu*k)=\iiint\varphi(x',z+y)\,k(y)\,dy\,\nu_{x'}(dz)\,u(x')\,dx'
+=\iint\varphi(x',y)\,F(x',y)\,dy\,dx',
+\]
+\begin{equation}\label{eq:F}
+F(x',y)=u(x')\int_Hk(y-z)\,\nu_{x'}(dz).
+\end{equation}
+So $F$ is a density of $\nu*k$ up to the constant factor. By Minkowski's inequality, $\|F(x',\cdot)\|_{L^p(H)}\le u(x')\|k\|_{L^p(H)}$ for every $x'$. Taking the $L^p$ norm in $x'$ proves the claim, also for $p=\infty$.
+\end{proof}
+
+The bound uses nothing about the conditional laws $\nu_{x'}$.
+
+\subsection{Splitting the transition operator}
+Write $M=e^{TA}$. For a vector $\nu=(\nu_i)_{i\in E}$ of finite measures on $V$ let $P_T\nu$ be the vector of measures on $V$ which describes the process at time $T$ when it is started from $\nu$. By~\eqref{eq:voc} and the conditional independence stated after it,
+\begin{equation}\label{eq:PT}
+(P_T\nu)_j=\sum_{i\in E}\zeta_{ij}*(M_\#\nu_i),\qquad\zeta_{ij}(\cdot)=\Pb(Z_T\in\cdot\,,\ I_T=j\mid I_0=i).
+\end{equation}
+Here and below $*$ between two measures on $V$ is the usual convolution. Formula~\eqref{eq:PT} is where the common matrix is used: the linear part $M$ does not depend on the path.
+
+Let $\eta>0$. For each $i$, the sum of $\|f_w\|_{L^1}$ over all good words $w$ with $i_0=i$ is at most $1$. So there are a finite set $\mathcal W$ of good words and a number $\Lambda$ such that, with $\tilde f_w=\min(f_w,\Lambda)$,
+\begin{equation}\label{eq:truncate}
+\sum_{\substack{w\text{ good}\\ i_0=i}}\|f_w\|_{L^1}-\sum_{\substack{w\in\mathcal W\\ i_0=i}}\|\tilde f_w\|_{L^1}\le\eta\qquad\text{for each }i\in E .
+\end{equation}
+Each $\tilde f_w$ is nonnegative, bounded, and zero outside a bounded set, because $v\in(0,T)^{n-h}$ and $Y$ is bounded on $[0,T]^h$. For $w\in\mathcal W$ with last mode $j$, let $\gamma_w$ be the image of $\tilde f_w(v,y)\,dv\,dy$ under $(v,y)\mapsto g_w(v)+y$. By~\eqref{eq:gY} and Lemma~\ref{lem:rank}, $\gamma_w$ is at most the part of $\zeta_{i_0j}$ that comes from paths following $w$. Different words describe disjoint events. Hence
+\[
+\beta_{ij}:=\zeta_{ij}-\sum_{\substack{w\in\mathcal W\\ i_0=i,\ i_n=j}}\gamma_w
+\]
+is a nonnegative measure. We split $P_T=G+B$ with
+\begin{equation}\label{eq:GB}
+(G\nu)_j=\sum_{\substack{w\in\mathcal W\\ i_n=j}}\gamma_w*(M_\#\nu_{i_0}),\qquad(B\nu)_j=\sum_{i\in E}\beta_{ij}*(M_\#\nu_i).
+\end{equation}
+Both operators map nonnegative measures to nonnegative measures. The mass that is missing in $G$ comes from paths with at most $N$ crossings and from~\eqref{eq:truncate}, so
+\begin{equation}\label{eq:betamass}
+\sum_{j\in E}\beta_{ij}(V)\le q_T+\eta,\qquad q_T:=\max_{i\in E}\Pb(N_T\le N\mid I_0=i).
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+For vectors $f=(f_i)_{i\in E}$ of functions $f_i\in L^1(V)\cap L^p(V)$ put $\|f\|_p=\sum_i\|f_i\|_{L^p(V)}$, and for vectors of finite measures let $\|\nu\|_1=\sum_i\nu_i(V)$. Then
+\[
+\|B\nu\|_1\le(q_T+\eta)\|\nu\|_1,\qquad\|Bf\|_p\le(q_T+\eta)\,e^{(1-1/p)DT}\,\|f\|_p\quad(f\geq0),
+\]
+where $Bf$ is the density of $B$ applied to the measures $f_i\,d\!\vol$.
+\end{lemma}
+
+\begin{proof}
+The first bound is~\eqref{eq:betamass}. The density of $M_\#(f_i\,d\!\vol)$ is $|\det M|^{-1}f_i(M^{-1}\,\cdot)$, and its $L^p$ norm is $|\det M|^{-(1-1/p)}\|f_i\|_p=e^{(1-1/p)DT}\|f_i\|_p$, since $\det M=e^{T\tr A}=e^{-DT}$. Convolution with $\beta_{ij}$ multiplies the $L^p$ norm by at most $\beta_{ij}(V)$, by Minkowski's inequality. Sum over $j$ and then over $i$.
+\end{proof}
+
+\begin{lemma}\label{lem:G}
+Under the hypothesis of Proposition~\ref{prop:sufficiency} and the induction hypothesis, $G\mu$ is a vector of measures with densities in $L^p(V)$.
+\end{lemma}
+
+\begin{proof}
+Let $w\in\mathcal W$, $H=H_w$, and let $P:V\to V/H$ be the quotient map. Since $h\ge1$, the projected model lives in dimension $d-h<d$. By Lemma~\ref{lem:projection}(ii), a set $S$ that is proper for the projected model is proper for the original one, and
+\[
+r_S'=r_S>\Big(1-\frac1p\Big)D_S\ge\Big(1-\frac1p\Big)D_S'.
+\]
+So the projected model satisfies the hypothesis of Proposition~\ref{prop:sufficiency}. By the induction hypothesis and Lemma~\ref{lem:projection}(i), the measure $P_\#\mu_{i_0}$ has a density in $L^p(V/H)$. Put $\nu=M_\#\mu_{i_0}$. Since $PM=e^{TA_{V/H}}P$, the measure $P_\#\nu$ is the image of $P_\#\mu_{i_0}$ under an invertible linear map of $V/H$. So $P_\#\nu$ also has a density $u\in L^p(V/H)$.
+
+For fixed $v$ apply Lemma~\ref{lem:smoothing} with $k=\tilde f_w(v,\cdot)$. Let $F_v$ be the density of $\nu*\tilde f_w(v,\cdot)$. It is bounded in $L^p(V)$ by $c\|u\|_p\sup_v\|\tilde f_w(v,\cdot)\|_{L^p(H)}$. The supremum is finite because $\tilde f_w$ is bounded with bounded support. Formula~\eqref{eq:F} shows that $F_v(x)$ is jointly measurable in $(v,x)$. By the definition of $\gamma_w$,
+\[
+\gamma_w*\nu\quad\text{has the density}\quad x\mapsto\int_{(0,T)^{n-h}}F_v\big(x-g_w(v)\big)\,dv .
+\]
+Translations preserve the $L^p$ norm, and $v$ ranges over a set of finite volume. By Minkowski's inequality this density is in $L^p(V)$. Finally, $(G\mu)_j$ is a finite sum of such measures.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sufficiency}]
+By~\eqref{eq:rD} we can choose $\varepsilon>0$ with $r-\varepsilon>(1-1/p)D$ and $r-\varepsilon>0$. The number $N$ in~\eqref{eq:N} is already fixed. By Lemma~\ref{lem:crossings} with $n_0=N$, both $q_T$ and $q_Te^{(1-1/p)DT}$ tend to $0$ as $T\to\infty$. Fix $T$ such that both are at most $\frac14$, and then fix $\eta>0$ such that $\eta e^{(1-1/p)DT}\le\frac14$. This $\eta$ determines $\mathcal W$, $\Lambda$, $G$ and $B$. By Lemma~\ref{lem:B},
+\begin{equation}\label{eq:contraction}
+\|B\nu\|_1\le\tfrac12\|\nu\|_1,\qquad\|Bf\|_p\le\tfrac12\|f\|_p .
+\end{equation}
+Stationarity gives $\mu=P_T\mu=G\mu+B\mu$. Iterating, for every $n\ge1$,
+\[
+\mu=\sum_{k=0}^{n-1}B^kG\mu+B^n\mu .
+\]
+By Lemma~\ref{lem:G}, $G\mu$ has a density vector $g\ge0$ with $\|g\|_p<\infty$. All terms are nonnegative and $\|B^n\mu\|_1\le2^{-n}$. So the partial sums increase and converge to $\mu$ in total variation. Hence $\mu$ has the density vector $\sum_{k\ge0}B^kg$, and by~\eqref{eq:contraction} its norm is at most $\sum_{k\ge0}2^{-k}\|g\|_p=2\|g\|_p<\infty$.
+\end{proof}
+
+This completes the proofs of Theorem~\ref{thm:main} and of Theorem~\ref{thm:infty}(a),(b). Section~\ref{sec:necessity} uses only the case $p=1$ of Proposition~\ref{prop:sufficiency}, whose proof does not use Section~\ref{sec:necessity}.
+
+\section{Which sets of modes have to be tested}\label{sec:closed}
+
+For a nonempty set $S$ and a mode $j\in S$ put
+\[
+\overline S=\{i\in E:\ p_i-p_j\in H_S\}.
+\]
+This does not depend on the choice of $j\in S$, because $p_j-p_{j'}\in H_S$ for $j,j'\in S$. Call $S$ \emph{closed} if $\overline S=S$. Closed sets are the sets of all modes whose centers lie in one translate of their direction space.
+
+\begin{proposition}\label{prop:closed}
+Let $S$ be nonempty. Then $H_{\overline S}=H_S$, the set $\overline S$ is closed, and $r_{\overline S}\le r_S$. Consequently, in Theorems~\ref{thm:main} and~\ref{thm:infty} the inequalities hold for all proper sets if and only if they hold for all closed proper sets.
+\end{proposition}
+
+\begin{proof}
+Clearly $S\subset\overline S$, so $H_S\subset H_{\overline S}$. For $i,i'\in\overline S$ we have $p_i-p_{i'}\in H_S$, and $H_S$ is $A$-invariant, so $H_{\overline S}\subset H_S$. Then $\overline{\overline S}=\overline S$ by the definition. If $S\subset S'$, the probability that the stationary chain stays in $S'$ during $[0,T]$ is at least the probability that it stays in $S$, and the latter is at least $c_0e^{-r_ST}$ by Lemma~\ref{lem:survival}. The former is $\pi_{S'}e^{TQ_{S'S'}}\1\le C_\varepsilon e^{-(r_{S'}-\varepsilon)T}$ for every $\varepsilon>0$. Let $T\to\infty$ and then $\varepsilon\to0$ to get $r_{S'}\le r_S$. With $S'=\overline S$ this gives $r_{\overline S}\le r_S$. Since $D_{\overline S}=D_S$ for proper $S$, the inequality for $\overline S$ implies the one for $S$.
+\end{proof}
+
+For example, if $A=-\mathrm{Id}$, then $H_S$ is the span of the differences of the centers of $S$. In this case a closed proper set consists of all modes whose centers lie in a given proper affine subspace of $\X$ that is spanned by centers, and $D_S$ is the codimension in $\X$ of the affine span of the centers of $S$.
+
+\section{Examples}\label{sec:examples}
+
+\begin{example}[Two modes]\label{ex:two}
+Let $m=2$, $p_1\ne p_2$, and let $\lambda_i$ be the rate of leaving mode $i$. Then $H_{\{1,2\}}=H_E$, and the proper sets are $\{1\}$ and $\{2\}$, with $r_{\{i\}}=\lambda_i$ and $D_{\{i\}}=D$. Condition~\eqref{eq:cond} reads
+\[
+\min(\lambda_1,\lambda_2)>\Big(1-\frac1p\Big)D ,
+\]
+which is the condition of~\cite[Theorem~1.1]{Sh26}. Theorem~\ref{thm:main}(c) for a single mode is part~(c) of that theorem.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1]
+% the chain
+\begin{scope}[shift={(0,0)}]
+\node[circle,draw,minimum size=7mm,inner sep=0pt] (a) at (0,0) {$1$};
+\node[circle,draw,minimum size=7mm,inner sep=0pt] (b) at (3,0) {$2$};
+\node[circle,draw,minimum size=7mm,inner sep=0pt] (c) at (1.5,2.5) {$3$};
+\draw[->,line width=1.1pt] (a) to[bend left=12] (b);
+\draw[->,line width=1.1pt] (b) to[bend left=12] (a);
+\node at (1.5,-0.55) {\small rate $4$ each way};
+\draw[->] (a) to[bend left=12] node[left]{\small $\tfrac12$} (c);
+\draw[->] (c) to[bend left=12] node[pos=0.55,right]{\small $4$} (a);
+\draw[->] (b) to[bend right=12] node[right]{\small $\tfrac12$} (c);
+\draw[->] (c) to[bend right=12] node[pos=0.55,left]{\small $4$} (b);
+\node at (1.5,-1.2) {\small (a) the chain};
+\end{scope}
+% the triangle
+\begin{scope}[shift={(6.3,0)}]
+\fill[gray!35] (0,0) -- (4.4,0) -- (4.2,0.23) -- (0.2,0.23) -- cycle;
+\draw (0,0) -- (4.4,0) -- (2.2,2.7) -- cycle;
+\draw[line width=1.4pt] (0,0) -- (4.4,0);
+\fill (0,0) circle (1.8pt) node[left] {$p_1$};
+\fill (4.4,0) circle (1.8pt) node[right] {$p_2$};
+\fill (2.2,2.7) circle (1.8pt) node[above] {$p_3$};
+\draw[->,densely dashed] (2.2,1.55) -- (2.2,0.35);
+\node[right] at (4.55,0.62) {\small width $e^{-T}$};
+\draw (4.6,0.55) -- (4.0,0.14);
+\node at (2.2,-0.42) {\small mass at least $c\,e^{-T/2}$ in the strip};
+\node at (2.2,-1.2) {\small (b) paths that stay in $\{1,2\}$};
+\end{scope}
+\end{tikzpicture}
+\caption{The model of Example~\ref{ex:triangle}. While the chain stays in $\{1,2\}$, the position moves toward the side $p_1p_2$ at rate $1$. The strip of width $e^{-T}$ along this side has stationary mass at least a constant times $e^{-T/2}$, so the density is not in $L^2$.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{example}[Three modes, threshold set by a pair]\label{ex:triangle}
+Let $A=-\mathrm{Id}$ on $\R^2$ and let $p_1,p_2,p_3$ be the corners of a triangle. Let
+\[
+Q=\begin{pmatrix}-\frac92&4&\frac12\\[2pt]4&-\frac92&\frac12\\[2pt]4&4&-8\end{pmatrix}.
+\]
+The chain switches quickly between modes $1$ and $2$ and leaves this pair at rate $\frac12$ (Figure~\ref{fig:triangle}(a)). All sets of one or two modes are proper, and $D_S=3-|S|$. The spectra of the matrices $Q_{SS}$ for the pairs are
+\[
+\spec Q_{\{1,2\}\{1,2\}}=\{-\tfrac12,\,-\tfrac{17}2\},\qquad
+\spec Q_{\{1,3\}\{1,3\}}=\spec Q_{\{2,3\}\{2,3\}}=\{-4,\,-\tfrac{17}2\} .
+\]
+For the pair $\{1,3\}$ the characteristic polynomial is $(x+\frac92)(x+8)-2=x^2+\frac{25}2x+34=(x+4)(x+\frac{17}2)$. This gives the following values.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$S$ & $\{1\},\{2\}$ & $\{3\}$ & $\{1,2\}$ & $\{1,3\},\{2,3\}$\\
+\midrule
+$r_S$ & $9/2$ & $8$ & $1/2$ & $4$\\
+$D_S$ & $2$ & $2$ & $1$ & $1$\\
+$r_S/D_S$ & $9/4$ & $4$ & $1/2$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimum of $r_S/D_S$ is $\frac12$, and it is attained only by $S=\{1,2\}$. By Theorem~\ref{thm:main}, all mode densities are in $L^p$ if and only if $1-\frac1p<\frac12$, that is, $p<2$. The single modes alone would suggest bounded densities, since $r_{\{i\}}>D_{\{i\}}$ for each $i$.
+
+One direction can be seen directly. Let $y\in[0,1]$ be the barycentric coordinate of the position with respect to $p_3$, so that $y=0$ on the side $p_1p_2$ and $y=1$ at $p_3$. The modes $1$ and $2$ have the same rate $\frac12$ of jumping to $3$, so the indicator of $\{I_t=3\}$ is a two-mode Markov chain, and $\dot y=-(y-\1_{\{I_t=3\}})$. It enters $3$ at rate $\frac12$ and leaves $3$ at rate $8$. By~\cite[Proposition~4.1]{BC18} for two modes, which describes the limit of a discrete chain that is the stationary law by Theorem~2.9 there, the stationary law of $y$ is the Beta law with density proportional to $y^{-1/2}(1-y)^7$, which is not in $L^2$. If the density of the position were in $L^2$ of the triangle, then its marginal in $y$ would be in $L^2$ by the Cauchy--Schwarz inequality.
+\end{example}
+
+\begin{example}[The position of the centers matters]\label{ex:geometry}
+Keep the generator $Q$ of Example~\ref{ex:triangle} and let $A=\operatorname{diag}(-1,-2)$ on $\R^2$, so $D=3$.
+
+First let $p_1=(0,0)$, $p_2=(1,0)$, $p_3=(0,1)$. Then $p_1-p_2$ is an eigenvector of $A$ with eigenvalue $-1$. So $H_{\{1,2\}}=\R\times\{0\}$ and $D_{\{1,2\}}=2$. Similarly $H_{\{1,3\}}=\{0\}\times\R$ and $D_{\{1,3\}}=1$. The vector $p_2-p_3=(1,-1)$ is not an eigenvector, so $H_{\{2,3\}}=\R^2$ and $\{2,3\}$ is not proper. The ratios $r_S/D_S$ are $\frac32,\frac32,\frac83$ for the single modes, $\frac14$ for $\{1,2\}$ and $4$ for $\{1,3\}$. The densities are all in $L^p$ if and only if $p<\frac43$.
+
+Now move one center and let $p_2=(1,1)$. Then $p_1-p_2$ is not an eigenvector, so $H_{\{1,2\}}=\R^2$ and the pair $\{1,2\}$ is not proper: fast switching between these two modes now smooths the law in both directions. The pair $\{1,3\}$ has ratio $4$ as before. The pair $\{2,3\}$ has $p_2-p_3=(1,0)$, $D_{\{2,3\}}=2$ and ratio $2$. All ratios are larger than $1$, so all mode densities are bounded by Theorem~\ref{thm:infty}(a). The chain and the matrix are the same in both cases.
+\end{example}
+
+\begin{example}[Dirichlet laws]\label{ex:dirichlet}
+Let $\alpha_1,\dots,\alpha_m>0$, $m\ge2$, and $q_{ij}=\alpha_j$ for $i\ne j$. Let $A=-\mathrm{Id}$ and let the centers be affinely independent, so $d=m-1$. In barycentric coordinates $x=(x_1,\dots,x_m)$ with respect to the centers, the position has the Dirichlet law with parameters $\alpha_1,\dots,\alpha_m$, and
+\begin{equation}\label{eq:dirichlet}
+\rho_i(x)=c_i\,x_i\prod_{j=1}^mx_j^{\alpha_j-1}
+\end{equation}
+by~\cite[Proposition~4.1 and Theorem~2.9]{BC18}; Dirichlet limits of this kind go back to~\cite[Theorem~1.4]{DS07}. The density of the position, $\sum_i\rho_i$, is in $L^p$ for finite $p$ if and only if $p(\alpha_j-1)>-1$ for all $j$, that is, $\alpha_j>1-1/p$ for all $j$.
+
+Compare this with Theorem~\ref{thm:main}. For $S\ne E$ the matrix $Q_{SS}$ is $\1\alpha_S^{\mathsf T}-|\alpha|\,\mathrm{Id}$, where $|\alpha|=\sum_j\alpha_j$ and $\alpha_S=(\alpha_j)_{j\in S}$. Its eigenvalues are $-|\alpha|$, if $|S|\geq2$, and $\sum_{j\in S}\alpha_j-|\alpha|$. Hence
+\[
+r_S=\sum_{j\notin S}\alpha_j,\qquad D_S=m-|S| .
+\]
+Condition~\eqref{eq:cond} says that the average of $\alpha_j$ over $j\notin S$ exceeds $1-1/p$ for every nonempty $S\ne E$. The sets $S=E\setminus\{j\}$ give $\alpha_j>1-1/p$ for all $j$, and these conditions imply all others. So the threshold is always attained by a set of $m-1$ modes, which is not a single mode when $m\ge3$, and the theorem agrees with~\eqref{eq:dirichlet}.
+
+If $\min_j\alpha_j=1$, then $\min_Sr_S/D_S=1$, and all mode densities~\eqref{eq:dirichlet} are bounded. This is the first half of Theorem~\ref{thm:infty}(c).
+\end{example}
+
+\begin{example}[An unbounded density at equality]\label{ex:jordan}
+Let $d=1$, $A=-1$, $p_1=p_2=0$, $p_3=1$, and let the chain move $1\to2\to3\to1$ with rates $q_{12}=q_{23}=1$ and $q_{31}=\lambda\geq1$. The closed proper sets are $\{1,2\}$ and $\{3\}$, both with $D_S=1$, and $r_{\{3\}}=\lambda$. For $S=\{1,2\}$,
+\[
+Q_{SS}=\begin{pmatrix}-1&1\\0&-1\end{pmatrix},\qquad r_S=1,\qquad e^{TQ_{SS}}\1=e^{-T}\begin{pmatrix}1+T\\1\end{pmatrix}.
+\]
+So $\min_Sr_S/D_S=1$ by Proposition~\ref{prop:closed}. The position lies in $[0,1]$. If the chain starts in mode $1$ and stays in $S$ during $[0,T]$, then $X_T=e^{-T}X_0\in[0,e^{-T}]$. By stationarity the interval $[0,e^{-T}]$, of length $e^{-T}$, has $\mu_1+\mu_2$ mass at least $\pi_1(1+T)e^{-T}$. Letting $T\to\infty$ shows that $\rho_1+\rho_2$ is unbounded. This is the second half of Theorem~\ref{thm:infty}(c). Here the unboundedness comes from the Jordan block of $Q_{SS}$, for two modes whose common center is an end point of the support.
+
+Unbounded densities at equality are known for single modes. If $r_{\{i\}}=D$ and $p_i$ is an interior point of the accessible set of~\cite{BT25}, then the density is infinite at $p_i$ by~\cite[Theorem~2.11]{BT25}; the bracket condition of that theorem holds at every point of $\X$, because the brackets of the vector fields $x\mapsto A(x-p_i)$ span $AH_E=H_E$. In the three-mode model in dimension one of~\cite{BMRSS20}, at the critical rate the density diverges logarithmically at the middle center and stays finite at the two outer centers. For two modes and $A$ without real eigenvalues, the density of a mode that is left at rate $D$ is unbounded near its center~\cite[Theorem~1.3(c)]{Sh26}.
+\end{example}
+
+\begin{example}[Nested sets at equality]\label{ex:nested}
+Let $d=2$, $A=-\mathrm{Id}$, $p_1=(0,0)$, $p_2=(-1,0)$, $p_3=(1,0)$ and $p_4=(0,1)$, let $q_{12}=q_{13}=\frac12$, and let all other rates $q_{ij}$, $i\ne j$, be equal to $1$. The proper sets with $r_S=D_S$ are $\{1\}$, where $r_S=2$, and $\{1,2,3\}$, where $r_S=1$, and every other proper set has $r_S>D_S$. For both of these sets $-r_S$ is a simple eigenvalue of $Q_{SS}$, and $\ell(x)=x_2$ is a functional as in Theorem~\ref{thm:deriv}(c). Nevertheless $\rho_1$ is unbounded near the origin.
+
+To see this, write $X_t=(X^1_t,X^2_t)$ for the stationary process. Each of the modes $1,2,3$ is left for mode $4$ at rate $1$. Hence, if $I_t\ne4$, the time $T$ since the chain last left mode $4$ is exponentially distributed with parameter $1$ and independent of the position $(Z,Y)$ at which it left, the modes visited since then form the chain on $\{1,2,3\}$ with the rates $q_{ij}$, and $X^2_t=e^{-T}Y$. The second coordinate by itself is a process with two modes, and $Y$ has the density proportional to $y(1-y)^2$ on $(0,1)$. The first coordinate is the switched flow on the line with modes $1,2,3$ and centers $0,-1,1$. For this flow there is $c_0>0$ such that for all $T\ge4$, all starting points in $[-1,1]$ and all starting modes, the part of its law at time $T$ in mode $2$ has density at least $c_0$ on $(-\frac14,\frac14)$: let the chain be in mode $3$ from time $T-3$ to a time $T-r$, where $0<r<1$, and in mode $2$ from then on. The position at time $T$ is then $-1+2e^{-r}-b$, where the number $b\in[0,2e^{-3}]$ depends on the position at time $T-3$ and not on $r$, and these values cover $(-\frac14,\frac14)$ as $r$ runs through $(0,1)$. The density of the time of the jump gives the bound. Changing variables from $T$ to $x_2=ye^{-T}$, so that $e^{-T}dT=dx_2/y$, we get for $|x_1|<\frac14$ and $0<x_2<e^{-4}/2$
+\[
+\rho_2(x_1,x_2)\ge c\,c_0\int_{1/2}^1 y^{-1}\,y(1-y)^2\,dy>0
+\]
+with a constant $c>0$. Finally, the stationary equation of mode $1$ reads $-x\cdot\nabla\rho_1=\rho_2+\rho_3+\rho_4$ in the sense of distributions. Since $\rho_1$ has compact support, $\rho_1(x)=\int_0^\infty(\rho_2+\rho_3+\rho_4)(e^tx)\,dt$, and therefore $\rho_1(x)\ge c_1\log(\delta/|x|)$ for $x_2>0$ and $|x|<\delta$, with $\delta=e^{-4}/2$ and a constant $c_1>0$.
+\end{example}
+
+\begin{remark}[Occupation laws of slowing chains]\label{rem:freezing}
+Let $G=(G_{ij})$ be an irreducible generator on $E$ and consider the Markov chain in discrete time with transition matrix $\mathrm{Id}+G/n$ at step $n$, for large $n$. Its empirical measure is a random point of the simplex with corners $e_1,\dots,e_m$. It converges in law; Dietz and Sethuraman~\cite[Theorem~1.3]{DS07} proved this and computed the moments of the limit when all $G_{ij}$, $i\ne j$, are positive. By~\cite[Theorem~2.9]{BC18} the limit is the law of the position in the stationary model~\eqref{eq:ode} with $Q=G$, $A=-\mathrm{Id}$ and $p_i=e_i$. This law is absolutely continuous~\cite[Proposition~3.4]{BC18}. Theorem~\ref{thm:main} adds that its density is in $L^p$, $1<p<\infty$, if and only if
+\[
+r_S>\Big(1-\frac1p\Big)(m-|S|)\qquad\text{for every nonempty }S\ne E .
+\]
+By Theorem~\ref{thm:deriv}(a) and Proposition~\ref{prop:supporting} with $S'=E$, for an integer $k\ge0$ and $1\le p<\infty$ this density has $k$ weak derivatives in $L^p$ on the affine span of the simplex if and only if $r_S>(1-\frac1p)(m-|S|)+k$ for every nonempty $S\ne E$; the functional $\ell$ for $S$ is the one in the proof of Theorem~\ref{thm:deriv}(d).
+\end{remark}
+
+\section{Derivatives}\label{sec:derivatives}
+
+In this section we prove Theorem~\ref{thm:deriv}. We assume~\eqref{eq:norm} and fix an integer $k\ge0$ and $1\le p\le\infty$, with $1/\infty=0$. The letter $j$ denotes an integer with $0\le j\le k$, and modes are denoted by $i$ and $i'$.
+
+The proof of Section~\ref{sec:sufficiency} does not give derivatives. The density $F$ in~\eqref{eq:F} is smooth along $H$ if the kernel is smooth, but its derivatives across $H$ involve the dependence of the conditional laws $\nu_{x'}$ on $x'$, and a bound for the projected density $u$ does not control this dependence. We therefore carry through the induction the projections of all measures $\omega\nu$, where $\omega$ is a smooth function on $V$.
+
+\subsection{Weighted projections}
+Let $U$ be a real vector space of finite dimension with a norm and a Lebesgue measure. For a function $f$ on $U$ let $D^af(x)$ be its differential of order $a$ at $x$, which is an $a$-linear form on $U$, and let $|D^af(x)|$ be the norm of this form. We define a Banach space $\cF^j(U)$ as follows. If $\dim U\ge1$ and $p<\infty$, it is the Sobolev space $W^{j,p}(U)$ with the norm $\sum_{a\le j}\||D^af|\|_{L^p(U)}$, where the differentials are weak. If $\dim U\ge1$ and $p=\infty$, it is the space $C^j_0(U)$ of functions of class $C^j$ whose differentials of order at most $j$ tend to $0$ at infinity, with the norm $\sum_{a\le j}\sup|D^af|$. If $\dim U=0$, it is $\R$ with the absolute value. In all cases the translations $f\mapsto f(\cdot-z)$ are isometries of $\cF^j(U)$, the map $z\mapsto f(\cdot-z)$ is continuous for each $f$, and convergence in $\cF^j(U)$ implies convergence of the integrals $\int\psi f$ for every continuous function $\psi$ with compact support.
+
+A finite signed measure $\tau$ on $U$ \emph{belongs to} $\cF^j(U)$ if it has a density in $\cF^j(U)$. Then $\|\tau\|_{\cF^j(U)}$ is the norm of this density, and we put $\|\tau\|_{\cF^j(U)}=\infty$ if there is no such density. If $\dim U=0$, a measure is a number and $\|\tau\|_{\cF^j(U)}=|\tau(U)|$.
+
+Let $C_b^\infty(V)$ be the space of smooth functions on $V$ all of whose differentials are bounded, and put $\|\omega\|_{C^j}=\max_{a\le j}\sup_x|D^a\omega(x)|$. For a subspace $H\subset V$ let $P_H:V\to V/H$ be the quotient map. For a finite signed measure $\nu$ on $V$ define
+\begin{equation}\label{eq:weighted}
+\cN_{H,j}(\nu)=\sup\big\{\|(P_H)_\#(\omega\nu)\|_{\cF^j(V/H)}:\ \omega\in C_b^\infty(V),\ \|\omega\|_{C^j}\le1\big\},
+\end{equation}
+and for a vector $\nu=(\nu_i)_{i\in E}$ put $\cN_{H,j}(\nu)=\sum_i\cN_{H,j}(\nu_i)$. The map $\omega\mapsto(P_H)_\#(\omega\nu)$ is linear. So if $\cN_{H,j}(\nu)<\infty$, then for every $\omega\in C_b^\infty(V)$ the measure $(P_H)_\#(\omega\nu)$ has a density in $\cF^j(V/H)$ whose norm is at most $\cN_{H,j}(\nu)\|\omega\|_{C^j}$. Two cases are simple:
+\begin{equation}\label{eq:extremes}
+\cN_{V,j}(\nu)\le|\nu|(V),\qquad\|\nu\|_{\cF^j(V)}\le\cN_{\{0\},j}(\nu),
+\end{equation}
+where $|\nu|$ is the total variation of $\nu$; for the second inequality take $\omega=1$. If $j=0$, $p<\infty$ and $\nu$ is nonnegative, then $\cN_{H,0}(\nu)=\|(P_H)_\#\nu\|_{\cF^0(V/H)}$, because $|(P_H)_\#(\omega\nu)|\le(P_H)_\#\nu$ when $|\omega|\le1$. So for $k=0$ and $p<\infty$ the weights add nothing, and the proof below is the proof of Section~\ref{sec:sufficiency} with smooth kernels in place of truncated ones.
+
+\begin{proposition}\label{prop:weighted}
+Assume~\eqref{eq:norm} and $r_S>(1-1/p)D_S+k\chi_S$ for every proper set $S$. Then $\cN_{H,j}(\mu)<\infty$ for every $A$-invariant subspace $H\subset V$ and every $j\le k$.
+\end{proposition}
+
+The proof is by induction on $\dim V/H$ and is given in Section~\ref{sec:proofweighted}, after four lemmas.
+
+\begin{lemma}\label{lem:integral}
+Let $Z$ be a compact metric space, $\lambda$ a finite signed Borel measure on $Z$, and $z\mapsto f_z$ a continuous map from $Z$ to $\cF^j(U)$. Let $\tau$ be a finite signed measure on $U$ such that
+\[
+\int\psi\,d\tau=\int_Z\Big(\int_U\psi(y)f_z(y)\,dy\Big)\lambda(dz)\qquad(\psi\in C_c(U)).
+\]
+Then $\tau$ belongs to $\cF^j(U)$, and $\|\tau\|_{\cF^j(U)}\le|\lambda|(Z)\,\sup_z\|f_z\|_{\cF^j(U)}$. If $\dim U=0$, the inner integral is the product $\psi f_z$.
+\end{lemma}
+
+\begin{proof}
+If $\dim U=0$, the claim is the bound for the integral of a continuous function. Let $\dim U\ge1$. For each $n\ge1$ split $Z$ into finitely many Borel sets $Z_{n,1},Z_{n,2},\dots$ of diameter less than $1/n$, choose $z_{n,a}\in Z_{n,a}$ and put $S_n=\sum_a\lambda(Z_{n,a})f_{z_{n,a}}$. Then $\|S_n\|_{\cF^j(U)}\le|\lambda|(Z)\sup_z\|f_z\|_{\cF^j(U)}$. The map $z\mapsto f_z$ is uniformly continuous, and
+\[
+S_n-S_{n'}=\sum_{a,a'}\lambda(Z_{n,a}\cap Z_{n',a'})\big(f_{z_{n,a}}-f_{z_{n',a'}}\big),
+\]
+where the points $z_{n,a}$ and $z_{n',a'}$ have distance less than $1/n+1/n'$ whenever the two sets meet. So $(S_n)$ is a Cauchy sequence in $\cF^j(U)$. Let $S$ be its limit. For $\psi\in C_c(U)$ the function $z\mapsto\int\psi f_z$ is continuous, so $\int\psi S_n=\sum_a\lambda(Z_{n,a})\int\psi f_{z_{n,a}}$ converges to $\int\psi\,d\tau$. It also converges to $\int\psi S$. Hence $S$ is a density of $\tau$.
+\end{proof}
+
+In the next lemma the norm of a multilinear form with values in a Banach space is its operator norm.
+
+\begin{lemma}\label{lem:assembly}
+Let $U_1,U_2$ be real vector spaces of finite dimension with norms and Lebesgue measures, $\dim U_2\ge1$, and let $\Sigma_0\subset U_2$ be compact. There is a constant $c$ with the following property. Let $\sigma\mapsto\theta_\sigma$ be a map from $U_2$ to $\cF^j(U_1)$ that vanishes outside $\Sigma_0$. Suppose that for every $a\le j$ it is of class $C^{j-a}$ as a map into $\cF^a(U_1)$, and that its differentials satisfy
+\[
+\|D^l_\sigma\theta_\sigma\|_{\cF^a(U_1)}\le L_0\qquad\text{for all }\sigma\in U_2\text{ and all }a,l\ge0\text{ with }a+l\le j .
+\]
+Then there is $\Theta\in\cF^j(U_1\times U_2)$ with $\|\Theta\|_{\cF^j(U_1\times U_2)}\le cL_0$ and
+\begin{equation}\label{eq:assembly}
+\iint\psi(\xi,\sigma)\,\Theta(\xi,\sigma)\,d\xi\,d\sigma=\int_{U_2}\Big(\int_{U_1}\psi(\xi,\sigma)\,\theta_\sigma(\xi)\,d\xi\Big)d\sigma\qquad(\psi\in C_c(U_1\times U_2)).
+\end{equation}
+If $\dim U_1=0$, the inner integral is the product $\psi(\sigma)\theta_\sigma$.
+\end{lemma}
+
+\begin{proof}
+If $\dim U_1=0$, then $\theta$ is a function of class $C^j$ on $U_2$ with compact support and with differentials bounded by $L_0$, and $\Theta=\theta$. Let $\dim U_1\ge1$. Fix $a,l\ge0$ with $a+l\le j$ and vectors $e_1,\dots,e_a\in U_1$ and $e_1',\dots,e_l'\in U_2$ of norm $1$. Write $\partial=\partial_{e_1}\cdots\partial_{e_a}$ for the derivative in $\xi$ and $\partial'=\partial_{e_1'}\cdots\partial_{e_l'}$ for the derivative in $\sigma$. The map $\partial$ is bounded and linear from $\cF^a(U_1)$ to $\cF^0(U_1)$, and $\sigma\mapsto\theta_\sigma$ is of class $C^l$ into $\cF^a(U_1)$. So
+\[
+h_\sigma:=\partial\,\partial'\theta_\sigma=\partial'\,\partial\,\theta_\sigma
+\]
+is a continuous map from $U_2$ to $\cF^0(U_1)$, it vanishes outside $\Sigma_0$, and $\|h_\sigma\|_{\cF^0(U_1)}\le L_0$.
+
+Let $p<\infty$, so that $\cF^0(U_1)=L^p(U_1)$. The map $h$ is uniformly continuous. So it is the uniform limit of maps $h^n$, $n\ge1$, each of which takes finitely many values on finitely many bounded Borel sets and vanishes outside a fixed bounded set $\Sigma_1$. The functions $(\xi,\sigma)\mapsto h^n_\sigma(\xi)$ form a Cauchy sequence in $L^p(U_1\times U_2)$, because
+\[
+\|h^n-h^{n'}\|_{L^p(U_1\times U_2)}^p=\int_{U_2}\|h^n_\sigma-h^{n'}_\sigma\|_{L^p(U_1)}^p\,d\sigma\le\vol(\Sigma_1)\,\sup_\sigma\|h^n_\sigma-h^{n'}_\sigma\|_{L^p(U_1)}^p ,
+\]
+where $\vol$ is here the Lebesgue measure of $U_2$. Its limit $\tilde h$ satisfies $\|\tilde h\|_{L^p(U_1\times U_2)}\le\vol(\Sigma_1)^{1/p}L_0$ and
+\begin{equation}\label{eq:pairing}
+\iint\psi\,\tilde h\,d\xi\,d\sigma=\int_{U_2}\langle\psi(\cdot,\sigma),h_\sigma\rangle\,d\sigma\qquad(\psi\in C_c(U_1\times U_2)),
+\end{equation}
+where $\langle\cdot,\cdot\rangle$ is the pairing by integration over $U_1$. Indeed, \eqref{eq:pairing} holds for $h^n$ and passes to the limit. Let $\Theta$ be the function $\tilde h$ obtained for $a=l=0$. Then~\eqref{eq:assembly} is~\eqref{eq:pairing}.
+
+We show that $\tilde h$ is the weak derivative $\partial\partial'\Theta$. Let $\psi$ be a smooth function with compact support on $U_1\times U_2$. By~\eqref{eq:assembly}, and since $\theta_\sigma\in W^{a,p}(U_1)$,
+\[
+\iint\Theta\,\partial\partial'\psi\,d\xi\,d\sigma=\int_{U_2}\langle\partial\partial'\psi(\cdot,\sigma),\theta_\sigma\rangle\,d\sigma=(-1)^a\int_{U_2}\langle\partial'\psi(\cdot,\sigma),\partial\theta_\sigma\rangle\,d\sigma .
+\]
+The map $\sigma\mapsto\partial\theta_\sigma$ is of class $C^l$ into $L^p(U_1)$ and vanishes outside $\Sigma_0$, and $\sigma\mapsto\psi(\cdot,\sigma)$ is smooth into the dual space $L^{p/(p-1)}(U_1)$. For a map $\sigma\mapsto\psi_\sigma$ of class $C^1$ into the dual space, a map $\sigma\mapsto\vartheta_\sigma$ of class $C^1$ into $L^p(U_1)$ that vanishes outside $\Sigma_0$, and $e'\in U_2$, the function $\sigma\mapsto\langle\psi_\sigma,\vartheta_\sigma\rangle$ has compact support and its derivative in the direction $e'$ is $\langle\partial_{e'}\psi_\sigma,\vartheta_\sigma\rangle+\langle\psi_\sigma,\partial_{e'}\vartheta_\sigma\rangle$. So the integrals of these two terms over $U_2$ add up to $0$. Using this $l$ times gives
+\[
+\iint\Theta\,\partial\partial'\psi\,d\xi\,d\sigma=(-1)^{a+l}\int_{U_2}\langle\psi(\cdot,\sigma),h_\sigma\rangle\,d\sigma=(-1)^{a+l}\iint\psi\,\tilde h\,d\xi\,d\sigma .
+\]
+Hence every weak derivative of $\Theta$ of order at most $j$ is in $L^p(U_1\times U_2)$ with norm at most $\vol(\Sigma_1)^{1/p}L_0$, and $\Theta\in W^{j,p}(U_1\times U_2)$.
+
+Let $p=\infty$, so that $\cF^0(U_1)=C_0(U_1)$. Put $\tilde h(\xi,\sigma)=h_\sigma(\xi)$. This function is continuous and tends to $0$ at infinity, because $\sigma\mapsto h_\sigma$ is continuous into $C_0(U_1)$ and vanishes outside $\Sigma_0$. Identity~\eqref{eq:pairing} is Fubini's theorem, and the computation above, with $L^1(U_1)$ in place of the dual space, shows that $\tilde h$ is the derivative $\partial\partial'\Theta$ in the sense of distributions. A continuous function whose derivatives of order at most $j$ in the sense of distributions are continuous functions is of class $C^j$, as one sees by convolution with a smooth approximate identity. So $\Theta\in C_0^j(U_1\times U_2)$, with norm at most a constant times $L_0$.
+\end{proof}
+
+The next lemma replaces Lemma~\ref{lem:smoothing}. As there, $\nu*\varphi$ is the image of $\nu\otimes(\varphi\,dy)$ under $(x,y)\mapsto x+y$; now $\nu$ and $\varphi$ may change sign.
+
+\begin{lemma}\label{lem:weighted}
+Let $H\subset V$ be a subspace, let $L\subset V$ be a subspace that is not contained in $H$, and put $H'=H+L$. Let $\Xi\subset L$ be compact, and let $\nu$ be a finite signed measure on $V$ with compact support such that $\cN_{H',a}(\nu)<\infty$ for all $a\le j$. There is a constant $c$, which depends on $\nu$ only through a ball that contains its support, such that for every smooth function $\varphi$ on $L$ with support in $\Xi$ and every $\omega\in C_b^\infty(V)$ the measure $(P_H)_\#(\omega\,(\nu*\varphi))$ belongs to $\cF^j(V/H)$ and
+\begin{equation}\label{eq:weightedbound}
+\big\|(P_H)_\#\big(\omega\,(\nu*\varphi)\big)\big\|_{\cF^j(V/H)}\le c\,\|\varphi\|_{C^j}\,\|\omega\|_{C^j}\sum_{a\le j}\cN_{H',a}(\nu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\bar L=P_HL$, which is a nonzero subspace of $V/H$, and let $q:V/H\to V/H'$ be the quotient map, so that $qP_H=P_{H'}$ and the kernel of $q$ is $\bar L$. Choose a linear map $\iota:\bar L\to L$ with $P_H\iota=\mathrm{id}$ and a linear map $\pi:V/H\to\bar L$ that is the identity on $\bar L$. Then $L=\iota\bar L\oplus(L\cap H)$, and $y\mapsto(qy,\pi y)$ is an isomorphism of $V/H$ onto $V/H'\times\bar L$. We identify the two spaces by it. The Lebesgue measures then agree up to a constant factor, and the norms of $\cF^j(V/H)$ and $\cF^j(V/H'\times\bar L)$ are equivalent. Write $\pi_L=\pi P_H$. Then
+\[
+P_Hx=(P_{H'}x,\pi_Lx)\quad(x\in V),\qquad P_H(\iota s+\eta)=(0,s)\quad(s\in\bar L,\ \eta\in L\cap H).
+\]
+Let $\psi$ be a bounded Borel function on $V/H'\times\bar L$. Writing $y=\iota s+\eta$ and then $\sigma=\pi_Lx+s$, we get with a constant $c_2>0$
+\begin{align}
+\int\psi(P_Hx)\,\omega(x)\,(\nu*\varphi)(dx)
+&=\int\nu(dx)\int_L\varphi(y)\,\psi\big(P_{H'}x,\pi_Lx+P_Hy\big)\,\omega(x+y)\,dy\notag\\
+&=c_2\int_{\bar L}\Big(\int\psi(P_{H'}x,\sigma)\,\Phi_\sigma(x)\,\nu(dx)\Big)d\sigma,\label{eq:Phiidentity}
+\end{align}
+where
+\begin{equation}\label{eq:Phi}
+\Phi_\sigma(x)=\int_{L\cap H}\varphi\big(\iota(\sigma-\pi_Lx)+\eta\big)\,\omega\big(x+\iota(\sigma-\pi_Lx)+\eta\big)\,d\eta .
+\end{equation}
+If $L\cap H=\{0\}$, the integral in~\eqref{eq:Phi} is the value of the integrand at $\eta=0$.
+
+The integrand in~\eqref{eq:Phi} vanishes unless $\iota(\sigma-\pi_Lx)+\eta\in\Xi$. So $\eta$ ranges over a compact subset of $L\cap H$ that depends only on $\Xi$, and $\Phi_\sigma(x)=0$ unless $\sigma-\pi_Lx\in P_H\Xi$. Since $\nu$ has compact support, there is a compact set $\Sigma_0\subset\bar L$ such that $\Phi_\sigma$ vanishes on the support of $\nu$ for $\sigma\notin\Sigma_0$. The function $(\sigma,x)\mapsto\Phi_\sigma(x)$ is smooth on $\bar L\times V$. A differential of order $l$ in $\sigma$ and of order $a$ in $x$ is a sum of integrals over the same compact set of products of a differential of $\varphi$ and a differential of $\omega$, of total order $a+l$, composed with fixed linear maps. Hence
+\begin{equation}\label{eq:Phibound}
+\sup_{\sigma,x}\big|D^l_\sigma D^a_x\Phi_\sigma(x)\big|\le c_3\,\|\varphi\|_{C^{a+l}}\,\|\omega\|_{C^{a+l}}
+\end{equation}
+with $c_3$ depending only on $H,L,\Xi,\iota,\pi,a$ and $l$. In particular $\Phi_\sigma\in C_b^\infty(V)$. By Taylor's formula in $\sigma$ and~\eqref{eq:Phibound}, for every $a$ the map $\sigma\mapsto\Phi_\sigma$ is smooth from $\bar L$ into the space $C_b^\infty(V)$ with the norm $\|\cdot\|_{C^a}$, and its differentials are the functions $D^l_\sigma\Phi_\sigma$.
+
+For $\omega'\in C_b^\infty(V)$ let $\Pi\omega'$ be the density of $(P_{H'})_\#(\omega'\nu)$. By the hypothesis on $\nu$, the linear map $\Pi$ satisfies $\|\Pi\omega'\|_{\cF^a(V/H')}\le\cN_{H',a}(\nu)\|\omega'\|_{C^a}$ for $a\le j$. Put $\theta_\sigma=\Pi\Phi_\sigma$. Then $\sigma\mapsto\theta_\sigma$ is smooth into $\cF^a(V/H')$ for every $a\le j$, it vanishes outside $\Sigma_0$, its differentials are $\Pi(D^l_\sigma\Phi_\sigma)$, and by~\eqref{eq:Phibound}
+\[
+\|D^l_\sigma\theta_\sigma\|_{\cF^a(V/H')}\le c_3\,\cN_{H',a}(\nu)\,\|\varphi\|_{C^j}\,\|\omega\|_{C^j}\qquad(a+l\le j).
+\]
+Lemma~\ref{lem:assembly} with $U_1=V/H'$ and $U_2=\bar L$ gives a function $\Theta\in\cF^j(V/H'\times\bar L)$ whose norm is at most a constant times the right side of~\eqref{eq:weightedbound}. By the definition of $\Pi$, the inner integral in~\eqref{eq:Phiidentity} is $\int\psi(\xi,\sigma)\theta_\sigma(\xi)\,d\xi$. So by~\eqref{eq:assembly} and~\eqref{eq:Phiidentity}, a constant multiple of $\Theta$ is a density of $(P_H)_\#(\omega(\nu*\varphi))$.
+\end{proof}
+
+For an $A$-invariant subspace $H\ne V$ let $A_{V/H}$ be the map induced by $A$ on $V/H$, and put
+\[
+D_{V/H}=-\tr A_{V/H},\qquad\chi_{V/H}=-\min\re\spec(A_{V/H}).
+\]
+For $H=H_S$ these are the numbers $D_S$ and $\chi_S$.
+
+\begin{lemma}\label{lem:Bweighted}
+Let $H\ne V$ be an $A$-invariant subspace and $\varepsilon>0$. There is a constant $C_1\ge1$ such that for all $T\ge0$, with $M=e^{TA}$, for all finite signed measures $\nu$ and $\beta$ on $V$ with compact support and for $0\le j\le k$,
+\begin{equation}\label{eq:Bweighted}
+\cN_{H,j}\big(\beta*(M_\#\nu)\big)\le C_1\,|\beta|(V)\,e^{((1-1/p)D_{V/H}+j(\chi_{V/H}+\varepsilon))T}\,\cN_{H,j}(\nu).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may assume $\cN_{H,j}(\nu)<\infty$. Let $M_H=e^{TA_{V/H}}$, so that $P_HM=M_HP_H$. Let $\omega\in C_b^\infty(V)$ with $\|\omega\|_{C^j}\le1$, and for $z\in V$ put $\omega_z(x)=\omega(Mx+z)$. Then $\|\omega_z\|_{C^j}\le C_0^j$ with $C_0=\sup_{t\ge0}\max(1,\|e^{tA}\|)$, which is finite because $A$ is Hurwitz. Let $u_z\in\cF^j(V/H)$ be the density of $(P_H)_\#(\omega_z\nu)$. Then $\|u_z\|_{\cF^j(V/H)}\le C_0^j\,\cN_{H,j}(\nu)$ and
+\[
+\|u_z-u_{z'}\|_{\cF^j(V/H)}\le\cN_{H,j}(\nu)\,\|\omega_z-\omega_{z'}\|_{C^j}\le C_0^j\,\cN_{H,j}(\nu)\,\|\omega\|_{C^{j+1}}\,|z-z'| .
+\]
+For a bounded Borel function $\psi$ on $V/H$,
+\begin{align*}
+\int\psi(P_Hx)\,\omega(x)\,\big(\beta*(M_\#\nu)\big)(dx)&=\int\beta(dz)\int\psi(M_HP_Hx+P_Hz)\,\omega_z(x)\,\nu(dx)\\
+&=\int\beta(dz)\int\psi(y)\,f_z(y)\,dy,
+\end{align*}
+where $f_z(y)=|\det M_H|^{-1}u_z\big(M_H^{-1}(y-P_Hz)\big)$ is the density of the image of $u_z(y)\,dy$ under $y\mapsto M_Hy+P_Hz$. A differential of $f_z$ is the differential of $u_z$ of the same order composed with $M_H^{-1}$ in each argument. Since $|\det M_H|=e^{-D_{V/H}T}$,
+\[
+\|f_z\|_{\cF^j(V/H)}\le e^{(1-1/p)D_{V/H}T}\max\big(1,\|M_H^{-1}\|\big)^j\,\|u_z\|_{\cF^j(V/H)} .
+\]
+The eigenvalues of $-A_{V/H}$ have real part at most $\chi_{V/H}$, so $\|M_H^{-1}\|=\|e^{-TA_{V/H}}\|\le C_\varepsilon e^{(\chi_{V/H}+\varepsilon)T}$ with a constant $C_\varepsilon\ge1$. The map $z\mapsto f_z$ is continuous into $\cF^j(V/H)$, because $z\mapsto u_z$ is continuous and translations act isometrically and continuously. Lemma~\ref{lem:integral}, applied on the support of $\beta$, shows that $(P_H)_\#(\omega(\beta*(M_\#\nu)))$ belongs to $\cF^j(V/H)$ with norm at most $|\beta|(V)\sup_z\|f_z\|_{\cF^j(V/H)}$. This gives~\eqref{eq:Bweighted} with $C_1=(C_0C_\varepsilon)^k$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:weighted}}\label{sec:proofweighted}
+We use induction on $\dim V/H$. For $H=V$ the claim is~\eqref{eq:extremes}. Let $H\ne V$ be $A$-invariant, and assume that $\cN_{H',a}(\mu)<\infty$ for all $a\le k$ and for every $A$-invariant subspace $H'$ that contains $H$ strictly.
+
+\emph{Classes and crossings.} Call two modes $i,i'$ \emph{$H$-equivalent} if $P_Hp_i=P_Hp_{i'}$. If all modes were $H$-equivalent, all centers would lie in $H$, because $p_1=0$, and then $V=H_E\subset H$. So there are at least two classes. Let $K$ be a class. The differences of its centers lie in $H$, and $H$ is $A$-invariant, so $H_K\subset H$. Hence $K$ is proper, and $V/H$ is the quotient of $V/H_K$ by the invariant subspace $H/H_K$. As in the proof of Lemma~\ref{lem:projection}(ii) this gives $D_K\ge D_{V/H}$, and $\spec(A_{V/H})\subset\spec(A_K)$ gives $\chi_K\ge\chi_{V/H}$. Put $r^H=\min_Kr_K$, the minimum over the classes. The hypothesis of the proposition yields
+\begin{equation}\label{eq:rH}
+r^H>\Big(1-\frac1p\Big)D_{V/H}+k\,\chi_{V/H}.
+\end{equation}
+Call a jump $i\to i'$ an \emph{$H$-crossing} if $P_Hp_i\ne P_Hp_{i'}$, and let $N^H_T$ be the number of $H$-crossings in $[0,T]$. Lemma~\ref{lem:crossings} and its proof hold for $H$-classes and $H$-crossings: for every integer $n_0\ge0$ and every $\varepsilon>0$ there is a constant $C$ with
+\begin{equation}\label{eq:Hcrossings}
+\max_{i\in E}\Pb(N^H_T\le n_0\mid I_0=i)\le C(1+T)^{n_0}e^{-(r^H-\varepsilon)T}\qquad(T\ge0).
+\end{equation}
+
+\emph{Words.} Let $T>0$. Call a word \emph{$H$-good} if it has more than $N$ $H$-crossings, with $N$ from~\eqref{eq:N}. In an $H$-good word some pair $(i,i')$ with $P_Hp_i\ne P_Hp_{i'}$ occurs at least $d$ times as a jump $i\to i'$. Take the first such pair in the fixed ordering and define $b=p_i-p_{i'}$, the space $H_w$, its dimension $h$, the selected jump times $t$, the other jump times $v$ and the functions $g_w$ and $Y$ as in Section~\ref{sec:sufficiency}. Formula~\eqref{eq:gY} and Lemma~\ref{lem:rank} hold with the same proofs, which use only that $b\ne0$ and that the jump $i\to i'$ occurs at least $h$ times. Here $b\notin H$, so $H_w$ is not contained in $H$, and
+\[
+H'=H+H_w
+\]
+is an $A$-invariant subspace that contains $H$ strictly.
+
+\emph{The splitting.} Let $\eta>0$. For each $i$ the sum of $\|f_w\|_{L^1}$ over the $H$-good words with $i_0=i$ is at most $1$, and smooth functions with compact support are dense in $L^1$. So there are a finite set $\mathcal W$ of $H$-good words and, for each $w\in\mathcal W$, a smooth function $\varphi_w$ with compact support on $\R^{n-h}\times H_w$ such that for each $i\in E$
+\begin{equation}\label{eq:approx}
+\sum_{\substack{w\ H\text{-good},\ w\notin\mathcal W\\ i_0=i}}\|f_w\|_{L^1}+\sum_{\substack{w\in\mathcal W\\ i_0=i}}\|f_w-\varphi_w\|_{L^1}\le\eta .
+\end{equation}
+The formula that defines $g_w$ makes sense for every $v\in\R^{n-h}$. Let $\gamma_w$ be the image of the signed measure $\varphi_w(v,y)\,dv\,dy$ under $(v,y)\mapsto g_w(v)+y$, put
+\[
+\beta_{ii'}=\zeta_{ii'}-\sum_{\substack{w\in\mathcal W\\ i_0=i,\ i_n=i'}}\gamma_w ,
+\]
+and define the operators
+\[
+(G\nu)_{i'}=\sum_{\substack{w\in\mathcal W\\ i_n=i'}}\gamma_w*(M_\#\nu_{i_0}),\qquad(B\nu)_{i'}=\sum_{i\in E}\beta_{ii'}*(M_\#\nu_i).
+\]
+Then $P_T=G+B$ by~\eqref{eq:PT}. The measures $\beta_{ii'}$ are signed and have compact support. By~\eqref{eq:gY} and Lemma~\ref{lem:rank}, the part of $\zeta_{ii'}$ that comes from the paths following an $H$-good word $w$ is the image of $f_w(v,y)\,dv\,dy$ under $(v,y)\mapsto g_w(v)+y$. So~\eqref{eq:approx} gives
+\begin{equation}\label{eq:betaTV}
+\sum_{i'\in E}|\beta_{ii'}|(V)\le q^H_T+\eta,\qquad q^H_T:=\max_{i\in E}\Pb(N^H_T\le N\mid I_0=i).
+\end{equation}
+
+\emph{The operator $G$.} We show that $\cN_{H,j}(G\mu)<\infty$ for $j\le k$. Let $w\in\mathcal W$ and $\nu=M_\#\mu_{i_0}$. By the induction hypothesis, $\cN_{H',a}(\mu_{i_0})<\infty$ for $a\le k$. Hence $\cN_{H',a}(\nu)<\infty$: if $H'=V$ this is~\eqref{eq:extremes}, and otherwise it is Lemma~\ref{lem:Bweighted} for $H'$, with $\beta$ the unit mass at $0$. Let $\omega\in C_b^\infty(V)$ with $\|\omega\|_{C^j}\le1$. For $v\in\R^{n-h}$ put $\varphi^v=\varphi_w(v,\cdot)$ and $\omega^v=\omega(\cdot+g_w(v))$. By the definition of $\gamma_w$, for every bounded Borel function $\psi$ on $V/H$,
+\begin{equation}\label{eq:gammav}
+\int\psi(P_Hx)\,\omega(x)\,(\gamma_w*\nu)(dx)=\int\Big(\int\psi\big(P_Hx+P_Hg_w(v)\big)\,\omega^v(x)\,(\nu*\varphi^v)(dx)\Big)dv .
+\end{equation}
+The functions $\varphi^v$ are supported in one compact set $\Xi\subset H_w$, and they vanish for $v$ outside a compact set $Z\subset\R^{n-h}$. By Lemma~\ref{lem:weighted} with $L=H_w$, the measure $(P_H)_\#(\omega^v(\nu*\varphi^v))$ has a density $u^v\in\cF^j(V/H)$ with
+\[
+\|u^v\|_{\cF^j(V/H)}\le c\,\|\varphi_w\|_{C^j}\sum_{a\le j}\cN_{H',a}(\nu).
+\]
+This density is bilinear in $(\varphi^v,\omega^v)$, so the same lemma gives
+\[
+\|u^v-u^{v'}\|_{\cF^j(V/H)}\le c\,\Big(\|\varphi^v-\varphi^{v'}\|_{C^j}+\|\varphi_w\|_{C^j}\,\|\omega^v-\omega^{v'}\|_{C^j}\Big)\sum_{a\le j}\cN_{H',a}(\nu).
+\]
+The right side tends to $0$ as $v'\to v$, because $\varphi_w$ is smooth with compact support, all differentials of $\omega$ are bounded and $g_w$ is continuous. So $v\mapsto u^v$ is continuous into $\cF^j(V/H)$, and so is $v\mapsto u^v(\cdot-P_Hg_w(v))$. By~\eqref{eq:gammav} and Lemma~\ref{lem:integral} with the Lebesgue measure on $Z$, the measure $(P_H)_\#(\omega(\gamma_w*\nu))$ belongs to $\cF^j(V/H)$, with a norm that is bounded independently of $\omega$. Thus $\cN_{H,j}(\gamma_w*(M_\#\mu_{i_0}))<\infty$, and $G\mu$ is a finite sum of such terms.
+
+\emph{The series.} The constructions above apply to every $T>0$ and $\eta>0$. By~\eqref{eq:rH} there is $\varepsilon>0$ with $r^H-\varepsilon>0$ and
+\[
+r^H-\varepsilon>\Gamma_H:=\Big(1-\frac1p\Big)D_{V/H}+k\,(\chi_{V/H}+\varepsilon).
+\]
+Let $C_1$ be the constant of Lemma~\ref{lem:Bweighted} for this $\varepsilon$. By~\eqref{eq:Hcrossings} with $n_0=N$, the number $q^H_Te^{\Gamma_HT}$ tends to $0$ as $T\to\infty$. Fix $T$ such that $C_1q^H_Te^{\Gamma_HT}\le\frac14$, and then $\eta>0$ such that $C_1\eta e^{\Gamma_HT}\le\frac14$. This determines $\mathcal W$, the functions $\varphi_w$, and the operators $G$ and $B$. Since $C_1e^{\Gamma_HT}\ge1$, we also have $q^H_T+\eta\le\frac12$. For a vector $\nu$ of finite signed measures with compact support put $\|\nu\|_1=\sum_i|\nu_i|(V)$. By~\eqref{eq:betaTV} and by Lemma~\ref{lem:Bweighted} applied to each $\beta_{ii'}$,
+\begin{equation}\label{eq:contractionk}
+\|B\nu\|_1\le\tfrac12\|\nu\|_1,\qquad\cN_{H,j}(B\nu)\le\tfrac12\,\cN_{H,j}(\nu)\quad(0\le j\le k).
+\end{equation}
+Stationarity gives $\mu=G\mu+B\mu$, and so $\mu=\sum_{l=0}^{n-1}B^lG\mu+B^n\mu$ for every $n\ge1$. All these vectors consist of finite signed measures with compact support. Let $i\in E$ and $\omega\in C_b^\infty(V)$ with $\|\omega\|_{C^j}\le1$. By~\eqref{eq:contractionk}, the measure $(P_H)_\#(\omega(B^lG\mu)_i)$ has a density $u_l$ with $\|u_l\|_{\cF^j(V/H)}\le2^{-l}\cN_{H,j}(G\mu)$. The series $\sum_lu_l$ converges in $\cF^j(V/H)$ to a function $u$ of norm at most $2\,\cN_{H,j}(G\mu)$. For $\psi\in C_c(V/H)$,
+\[
+\int\psi(P_Hx)\,\omega(x)\,\mu_i(dx)=\sum_{l=0}^{n-1}\int\psi\,u_l\,dy+\int\psi(P_Hx)\,\omega(x)\,(B^n\mu)_i(dx),
+\]
+and the last term is at most $2^{-n}\sup|\psi|$ in absolute value. Letting $n\to\infty$ shows that $u$ is a density of $(P_H)_\#(\omega\mu_i)$. Hence $\cN_{H,j}(\mu)\le2m\,\cN_{H,j}(G\mu)<\infty$. This completes the induction and the proof of Proposition~\ref{prop:weighted}.
+
+\subsection{A necessary condition at a supporting hyperplane}
+
+\begin{proposition}\label{prop:supporting}
+Assume~\eqref{eq:norm}. Let $S$ be a nonempty set of modes, let $\ell\ne0$ be a linear functional on $V$ and let $\gamma\in\R$ be such that
+\begin{equation}\label{eq:supporting}
+\ell\circ A=-\gamma\,\ell,\qquad\ell(p_{i'})\ge\ell(p_i)\quad\text{for all }i\in S,\ i'\in E .
+\end{equation}
+Then $S$ is proper and $0<\gamma\le\chi_S$. Let $S\subset S'\subset E$ and $f=\sum_{i\in S'}\rho_i$.
+\begin{enumerate}
+\item[(i)] If $1\le p<\infty$ and $f\in W^{k,p}(V)$, then $r_S>(1-1/p)D_S+k\gamma$.
+\item[(ii)] If $f$ has a version of class $C^k$, then $r_S>D_S+k\gamma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The number $-\gamma$ is an eigenvalue of the transpose of $A$, hence of $A$, so $\gamma>0$. By~\eqref{eq:supporting} with $i,i'\in S$, the numbers $\ell(p_i)$, $i\in S$, are equal. Let $\ell_S$ be their common value; it is the minimum of $\ell$ over all centers. For $i,i'\in S$ and $n\ge0$ we have $\ell(A^n(p_i-p_{i'}))=(-\gamma)^n\ell(p_i-p_{i'})=0$, so $\ell$ vanishes on $H_S$. Since $\ell\ne0$, the set $S$ is proper. With the quotient map $P:V\to V/H_S$ we can write $\ell=\bar\ell\circ P$, where $\bar\ell\ne0$ and $\bar\ell\circ A_S=-\gamma\bar\ell$. So $-\gamma$ is an eigenvalue of $A_S$, and $\gamma\le\chi_S$.
+
+\emph{The support.} For the stationary process~\eqref{eq:past}, the relations $\ell\circ e^{sA}=e^{-\gamma s}\ell$ and $\ell\circ A=-\gamma\ell$ give
+\[
+\ell(X_t)=\gamma\int_{-\infty}^te^{-\gamma(t-u)}\,\ell(p_{I_u})\,du\ \ge\ \ell_S .
+\]
+So $\mu$ is carried by $\{\ell\ge\ell_S\}\times E$, and $f=0$ almost everywhere on $\{\ell<\ell_S\}$.
+
+\emph{The tube.} Let $R$, $\bar p$, $\bar B$ and $F_T$ be as in the proof of Proposition~\ref{prop:necessity}. For $x\in F_T$,
+\[
+\ell(x)-\ell_S=\bar\ell(Px-\bar p)\in\bar\ell\big(e^{TA_S}\bar B\big)=e^{-\gamma T}\,\bar\ell(\bar B),
+\]
+so $|\ell(x)-\ell_S|\le c_4e^{-\gamma T}$ with $c_4=\sup_{\bar B}|\bar\ell|$. Fix $e\in V$ with $\ell(e)=-1$, put $t=2c_4e^{-\gamma T}$ and
+\[
+\Delta f(x)=\sum_{n=0}^{k+1}(-1)^n\binom{k+1}{n}f(x+nte).
+\]
+For $x\in F_T$ and $n\ge1$ we have $\ell(x+nte)\le\ell_S+c_4e^{-\gamma T}-2c_4e^{-\gamma T}<\ell_S$. Therefore $\Delta f=f$ almost everywhere on $F_T$, and by~\eqref{eq:mass}
+\begin{equation}\label{eq:massdiff}
+c_0e^{-r_ST}\le\int_{F_T}\rho_S\,d\!\vol\le\int_{F_T}f\,d\!\vol=\int_{F_T}\Delta f\,d\!\vol .
+\end{equation}
+
+\emph{Differences.} For a function $g$ on $V$ put $\delta_tg=g(\cdot+te)-g$, so that $\Delta=(-1)^{k+1}\delta_t^{k+1}$. For smooth $g$ with compact support, $\delta_t^kg(x)=t^k\int_{[0,1]^k}(\partial_e^kg)(x+t(s_1+\dots+s_k)e)\,ds$, and therefore
+\begin{equation}\label{eq:difference}
+\|\delta_t^{k+1}g\|_{L^p(V)}\le t^k\,\|\delta_t\,\partial_e^kg\|_{L^p(V)} .
+\end{equation}
+Both sides are continuous in $g$ for the norm of $W^{k,p}(V)$, so~\eqref{eq:difference} holds for $g\in W^{k,p}(V)$, $p<\infty$. It also holds with supremum norms for $g$ of class $C^k$.
+
+(i) Translations are continuous in $L^p(V)$, so $\|\delta_t\partial_e^kf\|_{L^p(V)}\to0$ as $t\to0$, and $\|\Delta f\|_{L^p(V)}=o(e^{-k\gamma T})$ as $T\to\infty$ by~\eqref{eq:difference}. By~\eqref{eq:massdiff}, H\"older's inequality and~\eqref{eq:tube},
+\[
+c_0e^{-r_ST}\le\vol(F_T)^{1-1/p}\,\|\Delta f\|_{L^p(V)}\le C^{1-1/p}e^{-(1-1/p)D_ST}\,o(e^{-k\gamma T}).
+\]
+This is impossible if $r_S\le(1-1/p)D_S+k\gamma$.
+
+(ii) Let $f$ be of class $C^k$. It vanishes outside a compact set, so $\partial_e^kf$ is uniformly continuous and $\sup|\Delta f|=o(e^{-k\gamma T})$. Then~\eqref{eq:massdiff} and~\eqref{eq:tube} give $c_0e^{-r_ST}\le Ce^{-D_ST}\,o(e^{-k\gamma T})$, which is impossible if $r_S\le D_S+k\gamma$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:deriv}}
+After the translation of Section~\ref{sec:prelim} we may assume~\eqref{eq:norm}. Parts~(a) and~(b) follow from Proposition~\ref{prop:weighted} with $H=\{0\}$ and $j=k$, and from~\eqref{eq:extremes}: every $\mu_i$ has a density in $\cF^k(V)$, which is $W^{k,p}(V)$ for $p<\infty$ and $C^k_0(V)$ for $p=\infty$. Part~(c) is Proposition~\ref{prop:supporting} with $S'=S$.
+
+For~(d), let $A=-a\,\mathrm{Id}$ and let the distinct centers be affinely independent. Then $\chi_S=a$ for every proper set $S$, so the conditions are sufficient by~(a) and~(b). Let $S$ be proper. The distinct centers are affinely independent and their differences span $V$, so there is an affine function on $V$ that is $0$ at the centers of the modes in $S$ and $1$ at all other centers. Some center is not the center of a mode in $S$, since otherwise $H_S=H_E$. So this function is not constant, and its linear part $\ell$ is a nonzero functional with $\ell\circ A=-a\,\ell$ and $\ell(p_{i'})\ge\ell(p_i)$ for $i\in S$, $i'\in E$. If all mode densities are in $W^{k,p}(V)$, or all have versions of class $C^k$, then the same holds for $\rho_S$, and Proposition~\ref{prop:supporting} with $\gamma=a$ gives the inequality for $S$.
+
+\begin{remark}[A necessary condition without a supporting hyperplane]\label{rem:embedding}
+Let $k\ge1$, $1\le p<\infty$ and $kp<d$, and let $S$ be proper. If $\rho_S\in W^{k,p}(\X)$, then $\rho_S\in L^q(\X)$ with $1/q=1/p-k/d$ by Sobolev's embedding theorem, and Theorem~\ref{thm:main}(c) gives
+\[
+r_S>\Big(1-\frac1p\Big)D_S+k\,\frac{D_S}{d}.
+\]
+For two modes and $p>1$ this is~\cite[Proposition~3.3]{Sh26}. Here $D_S/d\le\chi_S$, with equality only if $H_S=\{0\}$ and all eigenvalues of $A$ on $H_E$ have the same real part.
+\end{remark}
+
+\begin{example}[Dirichlet laws and derivatives]\label{ex:dirichletk}
+In Example~\ref{ex:dirichlet} we have $A=-\mathrm{Id}$ and affinely independent centers, so Theorem~\ref{thm:deriv}(d) applies with $a=1$. The mode densities~\eqref{eq:dirichlet}, extended by $0$ outside the simplex, all belong to $W^{k,p}(\X)$, $1\le p<\infty$, if and only if
+\[
+\sum_{j\notin S}\alpha_j>\Big(1-\frac1p\Big)(m-|S|)+k\qquad\text{for every nonempty }S\ne E,
+\]
+that is, if and only if $\alpha_j>1-\frac1p+k$ for all $j$. They are all of class $C^k$ if and only if $\alpha_j>1+k$ for all $j$.
+
+For $m=2$ this can be read off from~\eqref{eq:dirichlet}. Then $\X$ is a line. In the coordinate $x$ that is $0$ at $p_1$ and $1$ at $p_2$,
+\[
+\rho_1(x)=c_1\,x^{\alpha_2-1}(1-x)^{\alpha_1},\qquad\rho_2(x)=c_2\,x^{\alpha_2}(1-x)^{\alpha_1-1}\qquad(0<x<1),
+\]
+where $\alpha_2$ is the rate of leaving mode $1$ and $\alpha_1$ is the rate of leaving mode $2$. For real $s>-1$, the function that is $x^s$ for $x>0$ and $0$ for $x\le0$ belongs to $W^{k,p}$ near $0$ exactly when $s>k-\frac1p$, and it is of class $C^k$ near $0$ exactly when $s>k$. So $\rho_1$ and $\rho_2$ both belong to $W^{k,p}(\X)$ exactly when $\min(\alpha_1,\alpha_2)>1-\frac1p+k$, and both are of class $C^k$ exactly when $\min(\alpha_1,\alpha_2)>1+k$.
+\end{example}
+
+\section{Proportional linear parts}\label{sec:proportional}
+
+Let $a_1,\dots,a_m>0$ and replace~\eqref{eq:ode} by
+\begin{equation}\label{eq:prop}
+\dot X_t=a_{I_t}A(X_t-p_{I_t}),
+\end{equation}
+with the same assumptions on $A$, the centers and $Q$. The spaces $H_S$ and the numbers $D_S$ are defined by $A$ as before. Define
+\[
+r_S^a=-\max\re\spec\big((a_i^{-1}q_{ij})_{i,j\in S}\big).
+\]
+
+\begin{theorem}\label{thm:proportional}
+The process~\eqref{eq:prop} has exactly one stationary probability. Its mode measures $\mu_i$ are compactly supported and absolutely continuous on $\X$. With $r^a_S$ in place of $r_S$, Theorems~\ref{thm:main}(b),{\rm(c)}, \ref{thm:infty}(a),{\rm(b)} and~\ref{thm:deriv} hold for their densities.
+\end{theorem}
+
+For a single mode the condition is $-q_{ii}/a_i>(1-1/p)D$, that is, $-q_{ii}>(1-1/p)(-\tr(a_iA|_{H_E}))$, in which the volume contraction of mode $i$ appears.
+
+\begin{proof}
+Let $Q'=(a_i^{-1}q_{ij})_{i,j\in E}$. It is an irreducible generator. Let $\mu'$ be the stationary law of the model~\eqref{eq:ode} with the matrix $A$, the centers $p_i$ and the generator $Q'$. We show that
+\begin{equation}\label{eq:weights}
+\mu_i=\frac1c\,a_i^{-1}\mu_i',\qquad c=\sum_{j\in E}a_j^{-1}\mu_j'(V),
+\end{equation}
+defines the unique stationary law of~\eqref{eq:prop}. Then $\mu_i$ and $\mu_i'$ differ by a positive constant factor for each $i$, and all claims about single mode densities follow from the results for $\mu'$. A sum $\sum_{i\in S}\rho_i$ is a combination $f=\sum_{i\in S}c_i\rho_i'$ of the densities of $\mu'$ with constants $c_i>0$. This settles Theorem~\ref{thm:main}(c) and Theorem~\ref{thm:infty}(b), because the densities are nonnegative. In Theorem~\ref{thm:deriv}(c) the proof of Proposition~\ref{prop:supporting} applies to $f$: this function vanishes almost everywhere on $\{\ell<\ell_S\}$, and $\int_{F_T}f$ is at least $\min_ic_i$ times $\int_{F_T}\sum_{i\in S}\rho_i'$.
+
+For functions $f$ on $V\times E$ that are $C^1$ in $x$ put
+\[
+Lf(x,i)=a_i\,\nabla f(x,i)\cdot A(x-p_i)+\sum_{j\in E}q_{ij}f(x,j),\qquad L'f(x,i)=a_i^{-1}Lf(x,i).
+\]
+Let $P_t$ and $P_t'$ be the transition semigroups of~\eqref{eq:prop} and of the model with $Q'$. Splitting according to the number of jumps in $[0,\delta]$ shows that, for $f$ of class $C^1$ in $x$,
+\begin{equation}\label{eq:generator}
+\frac{P_\delta f-f}\delta\to Lf,\qquad\frac{P_\delta'f-f}\delta\to L'f\qquad(\delta\downarrow0),
+\end{equation}
+uniformly on compact sets. Since $\mu'$ is stationary and has compact support, \eqref{eq:generator} gives $\int L'f\,d\mu'=0$ for all these $f$. By~\eqref{eq:weights},
+\begin{equation}\label{eq:infinv}
+\int Lf\,d\mu=\sum_{i\in E}\int Lf(x,i)\,\mu_i(dx)=\frac1c\sum_{i\in E}\int a_i^{-1}Lf(x,i)\,\mu_i'(dx)=\frac1c\int L'f\,d\mu'=0 .
+\end{equation}
+
+Let $g$ be bounded and $C^1$ in $x$ with bounded gradient. Solving~\eqref{eq:prop} along a path gives
+\[
+X_t=M_tX_0+z_t,\qquad M_t=\exp\Big(\int_0^ta_{I_u}\,du\ A\Big),
+\]
+where $M_t$ and $z_t$ are functions of the path of the chain and are bounded for $t$ in a bounded interval. So $P_tg(x,i)=\Eb[g(M_tx+z_t,I_t)\mid I_0=i]$ is $C^1$ in $x$, by dominated convergence. Put $\phi(t)=\int P_tg\,d\mu$. This function is continuous. By~\eqref{eq:generator} with $f=P_tg$ and by~\eqref{eq:infinv}, its right derivative is $\int L(P_tg)\,d\mu=0$ at every $t\ge0$. A continuous function whose right derivative is zero everywhere is constant. So $\int P_tg\,d\mu=\int g\,d\mu$ for all $t\geq0$ and all such $g$, and $\mu$ is stationary for~\eqref{eq:prop}.
+
+Uniqueness follows as in Proposition~\ref{prop:stationary}. Two copies of~\eqref{eq:prop} driven by the same chain satisfy $X_t-X_t'=M_t(X_0-X_0')$, and $M_t\to0$ because $\int_0^ta_{I_u}\,du\ge t\min_ia_i$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Sharpness of the term $k\chi_S$.} Let $k\ge1$ and $1\le p<\infty$. When is~\eqref{eq:condk} necessary for all mode densities to belong to $W^{k,p}(\X)$? Theorem~\ref{thm:deriv}(c) proves the inequality for the sets $S$ that have a functional $\ell$ with $\gamma=\chi_S$, and Remark~\ref{rem:embedding} gives the smaller term $kD_S/d$ for all $S$ when $kp<d$. For the other sets $S$, is the inequality necessary for all rates outside a set of measure zero? The proof of Proposition~\ref{prop:supporting} needs a functional $\ell$ that takes its smallest value on the centers at all centers of $S$ and satisfies $\ell\circ A=-\chi_S\ell$. There is none, for instance, if the eigenvalues of $A_S$ with real part $-\chi_S$ are not real, or if the center of a mode in $S$ lies in the interior of the convex hull of all centers. For two modes, instances of the first situation were posed in~\cite[Open problems~2 and~3]{Sh26}; the question is settled there when all eigenvalues of $A$ have the same real part, $p>1$ and $kp\le d$~\cite[Theorem~1.3(a)]{Sh26}.
+
+\item \emph{Boundedness at equality.} Let $d\ge2$ and $\min_Sr_S/D_S=1$. When are all mode densities bounded? They are bounded in Example~\ref{ex:dirichlet}. A density is unbounded if $r_{\{i\}}=D$ for a mode whose center is an interior point of the accessible set~\cite[Theorem~2.11]{BT25}, and for two modes when $A$ has no real eigenvalue~\cite[Theorem~1.3(c)]{Sh26}. A Jordan block of $Q_{SS}$ at $-r_S$ can also make it unbounded, as in Example~\ref{ex:jordan}. In Example~\ref{ex:dirichlet} every proper set $S$ with $r_S=D_S$ has two properties: $-r_S$ is a simple eigenvalue of $Q_{SS}$, and there is a functional $\ell$ as in Theorem~\ref{thm:deriv}(c). These two properties are not enough for boundedness, since two nested sets with $r_S=D_S$ can give an unbounded density (Example~\ref{ex:nested}). For two modes and a matrix $A$ with a real eigenvalue, are the mode densities bounded? A first case, a diagonal matrix in the plane, is~\cite[Open problem~1]{Sh26}. By Lemma~\ref{lem:survival}, a set $S$ with $r_S=D_S$ gives a lower bound for the mass of $F_T$ of the same order as the upper bound for its volume, so Proposition~\ref{prop:necessity} gives no contradiction. On the sufficient side the proof stops at Lemma~\ref{lem:B} for the projected model in $V/H_S$: there the factor $(q_T+\eta)e^{D_ST}$ does not tend to $0$ when $r_S=D_S$.
+
+\item \emph{Single mode densities.} Let $m\ge3$. For a given mode $i$ and $1<p<\infty$, which sets of modes and which rates of contraction decide whether $\rho_i$ is in $L^p$? Theorem~\ref{thm:main}(c) shows only that the sum over $S$ is not in $L^p$ when $S$ violates~\eqref{eq:cond}. In Example~\ref{ex:dirichlet}, $\rho_i\in L^p$ if and only if~\eqref{eq:cond} holds for all sets $S$ that contain $i$. This is not the general rule, as two modes already show. Let $m=2$, $p_1\ne p_2$, and let $A=-\mathrm{Id}+K$ in the plane, where $K$ is the rotation by a right angle. If mode $2$ is left at a rate $\lambda_2<1$, then near a point $z$ of a curve that starts at $p_2$ one has $\rho_1(x)\ge c|x-z|^{\lambda_2-1}$, whatever the rate of leaving mode $1$~\cite[Proposition~5.4]{Sh26}. So $\rho_1\notin L^p$ at least for $p\ge2/(1-\lambda_2)$, although $S=\{1\}$ may satisfy~\eqref{eq:cond}. The proof of Section~\ref{sec:sufficiency} stops because Lemma~\ref{lem:B} bounds the sum of the norms over all modes and does not record which mode produces the large part.
+
+\item \emph{Different linear parts.} Let $\dot X_t=A_{I_t}(X_t-p_{I_t})$ with Hurwitz matrices $A_1,\dots,A_m$, $m\geq3$, that are not proportional, and assume that there is a stationary law with densities on $V$. Let $S$ be a set of at least two modes with a common center. While the chain stays in $S$, volume is multiplied by $\exp(\int_0^T\tr A_{I_u}\,du)$, which depends on the path. For two modes a related question is~\cite[Open problem~4]{Sh26}. Is it necessary for mode densities in $L^p$ that all eigenvalues of the matrix
+\[
+Q_{SS}+\Big(1-\frac1p\Big)\operatorname{diag}(-\tr A_i)_{i\in S}
+\]
+have negative real part? For $A_i=a_iA$ this is the condition $r_S^a>(1-1/p)D$ of Theorem~\ref{thm:proportional}. For a single mode the argument of Section~\ref{sec:necessity} gives the necessary condition $-q_{ii}>(1-1/p)(-\tr A_i)$. For a larger set it stops at~\eqref{eq:tube}: the set reached by the paths that stay in $S$ is a union of images of a ball under products of the maps $e^{tA_i}$, and these images differ in shape and not only in volume. The sufficient part stops at~\eqref{eq:PT}, because the linear part of the map $X_0\mapsto X_T$ then depends on the path and the transition operator is not a convolution after a fixed linear map.
+
+\item \emph{Rates that depend on the position.} Suppose that the rates $q_{ij}(x)$, $i\ne j$, are smooth functions of the position that are bounded above and below by positive constants. Let $S$ be a proper set with $H_S\neq\{0\}$. While the chain stays in $S$, the image of the position in $H_E/H_S$ converges to one point, and the position keeps moving near one translate of $H_S$. Let $r_S$ now be the exponential rate at which the process on this translate, with the modes of $S$, leaves $S$; for $H_S=\{0\}$ let $r_S=-\max\re\spec(Q_{SS}(c))$, where $c$ is the common center. Is~\eqref{eq:cond} with these numbers necessary and sufficient for mode densities in $L^p$? The proof stops because $(Z_T,I_T)$ is no longer independent of $X_0$ given $I_0$. So~\eqref{eq:PT} fails, and a projection of the process to $V/H$ is no longer a Markov process, which breaks the induction.
+\end{enumerate}
+
+\section*{Data and code availability}
+
+No data or computer programs are used in the proofs. Math Brain, a shared research memory, is described at
+{\urlstyle{same}\url{https://github.com/yspennstate/math-brain-public}}, and the Math Brain research atlas is at
+{\urlstyle{same}\url{https://yspennstate.github.io/math-brain/}}.
+
+\section*{Acknowledgments}
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are
+connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs,
+failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant
+number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by
+Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems, as part of a research project on the use of AI to prove open problems. Condition~\eqref{eq:cond} is the candidate proposed in~\cite{Sh26}. An AI agent produced the first proofs of the $L^p$ criterion, of the criterion for derivatives and of the result for proportional linear parts. Agents running Anthropic's Claude wrote the present text, filled in details of the proofs, and added Theorem~\ref{thm:main}(c) for sums over $S$, Proposition~\ref{prop:closed}, the examples and the open problems. An AI agent that had not written the text read the proofs of Theorems~\ref{thm:main}, \ref{thm:infty} and~\ref{thm:proportional} line by line, and another one the proofs of Section~\ref{sec:derivatives}; neither found a failing step. Example~\ref{ex:nested} was proposed by the second of these agents, running Claude Sonnet~5.6, and checked by the agent that added it to the text and again by another agent running Claude Sonnet~5.6. No mathematician has checked the proofs, and no proof assistant was used.
+
+The paper builds on the work of others. The question is due to Malrieu~\cite{Mal15}. Uniqueness and absolute continuity of the stationary law under bracket conditions are due to Bakhtin and Hurth~\cite{BH12} and to Bena\"im, Le~Borgne, Malrieu and Zitt~\cite{BLMZ15}. The splitting of the transition operator and the $C^k$ threshold for two modes are due to Bena\"im and Bichard~\cite{BB25}. Blow-up of the density for slow switching in this generality, equality of the rates included, is due to Bena\"im and Tough~\cite{BT25,BT24}, and the logarithmic divergence at the critical rate in a three-mode model to Basu, Majumdar, Rosso, Sabhapandit and Schehr~\cite{BMRSS20}. The role of the joint exit from a group of modes with a common zero, in dimension one, is due to Hahn~\cite{Hah25}. The Dirichlet laws used in the examples are due to Dietz and Sethuraman~\cite{DS07} and to Bouguet and Cloez~\cite{BC18}. The author directed the work. The author takes full responsibility for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{BH12}
+Y.~Bakhtin and T.~Hurth,
+\emph{Invariant densities for dynamical systems with random switching},
+Nonlinearity \textbf{25} (2012), no.~10, 2937--2952. \url{https://doi.org/10.1088/0951-7715/25/10/2937}; arXiv:1203.5744.
+
+\bibitem{BHLM21}
+Y.~Bakhtin, T.~Hurth, S.~D.~Lawley and J.~C.~Mattingly,
+\emph{Singularities of invariant densities for random switching between two linear ODEs in 2D},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{20} (2021), no.~4, 1917--1958. \url{https://doi.org/10.1137/20M1364345}; arXiv:2009.01299.
+
+\bibitem{BMRSS20}
+U.~Basu, S.~N.~Majumdar, A.~Rosso, S.~Sabhapandit and G.~Schehr,
+\emph{Exact stationary state of a run-and-tumble particle with three internal states in a harmonic trap},
+J.\ Phys.\ A \textbf{53} (2020), no.~9, 09LT01. \url{https://doi.org/10.1088/1751-8121/ab6af0}; arXiv:1910.10083.
+
+\bibitem{BB25}
+M.~Bena\"im and A.~Bichard,
+\emph{Regularity of invariant densities for random switching between two linear ODEs in $\mathbb R^d$},
+SIAM J.\ Appl.\ Dyn.\ Syst.\ \textbf{24} (2025), no.~3, 2473--2488. \url{https://doi.org/10.1137/24M1696172}; arXiv:2406.17891v2 (statement numbers cited from this version).
+
+\bibitem{BLMZ15}
+M.~Bena\"im, S.~Le~Borgne, F.~Malrieu and P.-A.~Zitt,
+\emph{Qualitative properties of certain piecewise deterministic Markov processes},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{51} (2015), no.~3, 1040--1075. \url{https://doi.org/10.1214/14-AIHP619}; Erratum, ibid.\ \textbf{55} (2019), no.~4, 2168, \url{https://doi.org/10.1214/18-AIHP944}; arXiv:1204.4143.
+
+\bibitem{BT24}
+M.~Bena\"im and O.~Tough,
+\emph{On invariant distributions of Feller Markov chains with applications to dynamical systems with random switching},
+Probab.\ Theory Related Fields \textbf{192} (2025), no.~3--4, 1283--1324. \url{https://doi.org/10.1007/s00440-024-01307-y}; Correction, ibid.\ \textbf{193} (2025), 623--624, \url{https://doi.org/10.1007/s00440-025-01411-7}; arXiv:2310.17543v7 (statement numbers cited from this version).
+
+\bibitem{BT25}
+M.~Bena\"im and O.~Tough,
+\emph{Regularity of the stationary density for systems with fast random switching},
+Nonlinearity \textbf{38} (2025), no.~8, 085012. \url{https://doi.org/10.1088/1361-6544/adeef8}; arXiv:2212.03632v2 (statement numbers cited from this version).
+
+\bibitem{BC18}
+F.~Bouguet and B.~Cloez,
+\emph{Fluctuations of the empirical measure of freezing Markov chains},
+Electron.\ J.\ Probab.\ \textbf{23} (2018), 1--31. \url{https://doi.org/10.1214/17-EJP130}; arXiv:1705.02121v1 (statement numbers cited from this version).
+
+\bibitem{DLS23}
+Z.~Dietz, W.~Lippitt and S.~Sethuraman,
+\emph{Stick-breaking processes, clumping, and Markov chain occupation laws},
+Sankhya A \textbf{85} (2023), no.~1, 129--171. \url{https://doi.org/10.1007/s13171-020-00236-x}; arXiv:1901.08135.
+
+\bibitem{DS07}
+Z.~Dietz and S.~Sethuraman,
+\emph{Occupation laws for some time-nonhomogeneous Markov chains},
+Electron.\ J.\ Probab.\ \textbf{12} (2007), 661--683. \url{https://doi.org/10.1214/EJP.v12-413}; arXiv:math/0701798 (statement numbers cited from this version).
+
+\bibitem{GMS26}
+M.~Gu\'eneau, S.~N.~Majumdar and G.~Schehr,
+\emph{Exact stationary state of a $d$-dimensional run-and-tumble particle in a harmonic potential},
+Phys.\ Rev.\ E \textbf{114} (2026), no.~1, 014144. \url{https://doi.org/10.1103/mlkm-vgbd}; arXiv:2602.08436.
+
+\bibitem{Hah25}
+L.~Hahn,
+\emph{Invariant-measure regularity for one-dimensional PDMPs with applications to shape transitions in run-and-tumble particle systems},
+arXiv:2506.02274v4, 2026 (statement numbers cited from this version).
+
+\bibitem{HJ13}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge, 2012. \url{https://doi.org/10.1017/CBO9781139020411}.
+
+\bibitem{LST22}
+W.~Lippitt, S.~Sethuraman and X.~Tang,
+\emph{Stationarity and inference in multistate promoter models of stochastic gene expression via stick-breaking measures},
+SIAM J.\ Appl.\ Math.\ \textbf{82} (2022), no.~6, 1953--1986. \url{https://doi.org/10.1137/21M1440876}; arXiv:2108.10896.
+
+\bibitem{Mal15}
+F.~Malrieu,
+\emph{Some simple but challenging Markov processes},
+Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{24} (2015), no.~4, 857--883. \url{https://doi.org/10.5802/afst.1468}; arXiv:1412.7516.
+
+\bibitem{Sh26}
+Y.~Shmalo,
+\emph{Sharp $L^p$ and Sobolev integrability of invariant densities for random switching between two affine flows with a common linear part},
+preprint, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.25022246}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method and a worked example}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026. Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{sec:notation}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{0.19\textwidth}p{0.56\textwidth}p{0.17\textwidth}@{}}
+\toprule
+Symbol & Meaning & First used\\
+\midrule
+$E=\{1,\dots,m\}$ & set of modes & Section~\ref{sec:intro}\\
+$I_t$, $Q=(q_{ij})$, $\pi$ & chain of modes, its generator, its stationary law & Section~\ref{sec:intro}\\
+$A$, $p_i$ & Hurwitz matrix, center of mode $i$ & Section~\ref{sec:intro}\\
+$H_S$ & direction space of $S$ & \eqref{eq:HS}\\
+$\X$, $d$, $\vol$ & affine space $p_1+H_E$, its dimension, Lebesgue measure on it & Section~\ref{sec:intro}\\
+proper set $S$ & nonempty $S$ with $H_S\ne H_E$ & Section~\ref{sec:intro}\\
+$A_S$, $D_S$ & map induced by $A$ on $H_E/H_S$, minus its trace & \eqref{eq:rSDS}\\
+$Q_{SS}$, $r_S$ & killed generator on $S$, exponential rate of leaving $S$ & \eqref{eq:rSDS}\\
+$D$ & $-\tr(A|_{H_E})$ & Section~\ref{sec:intro}\\
+$\mu$, $\mu_i$, $\rho_i$ & stationary law, mode measures, mode densities & Section~\ref{sec:intro}\\
+$\chi_S$ & largest rate of contraction of $A$ on $H_E/H_S$ & \eqref{eq:chiS}\\
+$W^{k,p}(\X)$ & Sobolev space of order $k$ on $\X$ & Section~\ref{sec:intro}\\
+$Z_t$ & displacement & \eqref{eq:voc}\\
+$P$, $P_\#\nu$ & quotient map, image of the measure $\nu$ under $P$ & Section~\ref{sec:prelim}\\
+$F_T$ & set reached by paths that stay in $S$ & Section~\ref{sec:necessity}\\
+crossing, $N_T$ & jump between different centers, their number in $[0,T]$ & Section~\ref{sec:sufficiency}\\
+$r$ & minimum of $r_K$ over the classes $K$ of modes with one center & Section~\ref{sec:sufficiency}\\
+$N$ & $(d-1)m(m-1)$ & \eqref{eq:N}\\
+$w$, good word & sequence of modes, word with more than $N$ crossings & Section~\ref{sec:sufficiency}\\
+$H_w$, $h$, $f_w$ & direction space of the selected crossing, its dimension, density of $(v,Y)$ & Section~\ref{sec:sufficiency}\\
+$P_T=G+B$ & transition operator and its two parts & \eqref{eq:PT}, \eqref{eq:GB}\\
+$\overline S$, closed set & all modes whose centers lie in $p_j+H_S$, $j\in S$ & Section~\ref{sec:closed}\\
+$\cF^j(U)$ & $W^{j,p}(U)$, or $C^j_0(U)$ if $p=\infty$, or $\R$ if $\dim U=0$ & Section~\ref{sec:derivatives}\\
+$C_b^\infty(V)$, $\|\omega\|_{C^j}$ & smooth functions with bounded differentials, largest supremum of a differential of order at most $j$ & Section~\ref{sec:derivatives}\\
+$P_H$, $\cN_{H,j}(\nu)$ & quotient map $V\to V/H$, bound for the projections of the measures $\omega\nu$ & \eqref{eq:weighted}\\
+$D_{V/H}$, $\chi_{V/H}$ & $D_S$ and $\chi_S$ with $H$ in place of $H_S$ & Section~\ref{sec:derivatives}\\
+$H$-crossing, $H$-good word & crossing and good word for the centers $P_Hp_i$ & Section~\ref{sec:proofweighted}\\
+$r_S^a$ & rate of leaving $S$ for the generator $(a_i^{-1}q_{ij})$ & Section~\ref{sec:proportional}\\
+\bottomrule
+\end{tabular}
+\caption{The notation, with the place where each symbol is first used.}
+\label{tab:notation}
+\end{table}
+
+\end{document}
